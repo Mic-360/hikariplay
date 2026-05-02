@@ -1,0 +1,90 @@
+<script lang="ts">
+  let { data } = $props();
+
+  const video = $derived(data.video);
+
+  let copied = $state(false);
+  let copyTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function buildSubtitle(): string {
+    if (video.type === 'anime' && video.episode != null) {
+      const s = video.season ?? 1;
+      return `S${s.toString().padStart(2, '0')}E${video.episode.toString().padStart(2, '0')}`;
+    }
+    if (video.type === 'movie' && video.year != null) {
+      return String(video.year);
+    }
+    return '';
+  }
+
+  const subtitle = $derived(buildSubtitle());
+
+  async function copyStreamUrl() {
+    try {
+      await navigator.clipboard.writeText(video.streamUrl);
+      copied = true;
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copied = false;
+      }, 2000);
+    } catch {
+      // clipboard access denied — silently fail
+    }
+  }
+</script>
+
+<div class="px-4 sm:px-6 py-8 max-w-5xl mx-auto">
+  <!-- Back link -->
+  <a
+    href="/"
+    class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors mb-6"
+  >
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    Library
+  </a>
+
+  <!-- Title -->
+  <div class="mb-5">
+    <h1 class="text-2xl font-semibold tracking-tight text-text leading-snug">
+      {video.parsedTitle}
+    </h1>
+    {#if subtitle}
+      <p class="text-sm text-muted mt-1">{subtitle}</p>
+    {/if}
+  </div>
+
+  <!-- Video player -->
+  <div class="rounded-xl overflow-hidden border border-border bg-black">
+    <!-- svelte-ignore a11y_media_has_caption -->
+    <video
+      controls
+      preload="none"
+      src={video.streamUrl}
+      class="w-full aspect-video bg-black"
+    ></video>
+  </div>
+
+  <!-- Footer actions -->
+  <div class="mt-5 flex flex-col gap-3">
+    <div class="flex items-center gap-3">
+      <button
+        onclick={copyStreamUrl}
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-accent text-bg hover:shadow-[0_0_12px_var(--color-accent)] transition-shadow duration-200"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+          <path d="M3 10H2.5A1.5 1.5 0 0 1 1 8.5V2.5A1.5 1.5 0 0 1 2.5 1H8.5A1.5 1.5 0 0 1 10 2.5V3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        {copied ? 'Copied!' : 'Copy URL for VLC'}
+      </button>
+    </div>
+
+    <div class="mt-1">
+      <code class="block text-xs text-muted font-mono break-all leading-relaxed">
+        {video.streamUrl}
+      </code>
+    </div>
+  </div>
+</div>
