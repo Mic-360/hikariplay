@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
-body {
-  @apply bg-neutral-950 text-neutral-100;
+@theme {
+  --color-bg: #07080d;
+  --color-surface: #0e1118;
+  --color-surface-2: #161a24;
+  --color-border: #1f2433;
+  --color-text: #e6e8ef;
+  --color-muted: #8a92a6;
+  --color-accent: #7cf9ff;
+  --color-accent-2: #ff5cf3;
+  --color-glow: oklch(0.85 0.18 200);
+
+  --font-family-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility glow {
+  text-shadow: 0 0 12px var(--color-glow);
 }

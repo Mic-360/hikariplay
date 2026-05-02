@@ -1,19 +1,15 @@
 <script lang="ts">
-    import { QueryClientProvider } from '@tanstack/svelte-query';
-    import { SvelteQueryDevtools } from '@tanstack/svelte-query-devtools'
-	import '../app.css';
-    import { queryClient } from '$lib/orpc';
-    import Header from '../components/Header.svelte';
+  import "../app.css";
 
-	const { children } = $props();
+  const { children } = $props();
 </script>
 
-<QueryClientProvider client={queryClient}>
-    <div class="grid h-svh grid-rows-[auto_1fr]">
-		<Header />
-		<main class="overflow-y-auto">
-			{@render children()}
-		</main>
-    </div>
-    <SvelteQueryDevtools />
-</QueryClientProvider>
+<header class="border-b border-border bg-surface px-4 py-3">
+  <a href="/" class="glow text-accent text-lg font-semibold tracking-wide">
+    光 HikariPlay
+  </a>
+</header>
+
+<main class="min-h-screen bg-bg text-text">
+  {@render children()}
+</main>

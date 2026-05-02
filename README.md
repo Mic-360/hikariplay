@@ -1,76 +1,34 @@
-# hikariplay
+# HikariPlay
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines SvelteKit, Self, ORPC, and more.
+Personal streaming web app that indexes and plays videos from a public Google Drive folder.
 
-## Features
+## Prerequisites
 
-- **TypeScript** - For type safety and improved developer experience
-- **SvelteKit** - Web framework for building Svelte apps
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **oRPC** - End-to-end type-safe APIs with OpenAPI integration
-- **Prisma** - TypeScript-first ORM
-- **SQLite/Turso** - Database engine
-- **Oxlint** - Oxlint + Oxfmt (linting & formatting)
-- **Turborepo** - Optimized monorepo build system
+- Node 20+
+- [Bun](https://bun.sh) (monorepo package manager)
 
-## Getting Started
-
-First, install the dependencies:
+## Setup
 
 ```bash
 bun install
+cp .env.example .env
+# Fill in DRIVE_API_KEY, DRIVE_FOLDER_ID, OMDB_API_KEY in .env
 ```
 
-## Database Setup
-
-This project uses SQLite with Prisma.
-
-1. Start the local SQLite database (optional):
+## Development
 
 ```bash
-bun run db:local
+bun run dev:web
 ```
 
-2. Update your `.env` file in the `apps/web` directory with the appropriate connection details if needed.
-
-3. Apply the schema to your database:
+## Build
 
 ```bash
-bun run db:push
+bun run build
 ```
 
-Then, run the development server:
+## Deploy
 
 ```bash
-bun run dev
+gcloud run deploy --source .
 ```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser to see the fullstack application.
-
-## Git Hooks and Formatting
-
-- Format and lint fix: `bun run check`
-
-## Project Structure
-
-```
-hikariplay/
-├── apps/
-│   └── web/         # Fullstack application (SvelteKit)
-├── packages/
-│   ├── api/         # API layer / business logic
-│   └── db/          # Database schema & queries
-```
-
-## Available Scripts
-
-- `bun run dev`: Start all applications in development mode
-- `bun run build`: Build all applications
-- `bun run dev:web`: Start only the web application
-- `bun run check-types`: Check TypeScript types across all apps
-- `bun run db:push`: Push schema changes to database
-- `bun run db:generate`: Generate database client/types
-- `bun run db:migrate`: Run database migrations
-- `bun run db:studio`: Open database studio UI
-- `bun run db:local`: Start the local SQLite database
-- `bun run check`: Run Oxlint and Oxfmt
