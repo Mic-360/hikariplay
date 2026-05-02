@@ -1,0 +1,3 @@
+{
+  "extends": "@hikariplay/config/tsconfig.base.json"
+}
