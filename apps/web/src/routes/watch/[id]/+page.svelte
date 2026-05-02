@@ -1,10 +1,17 @@
 <script lang="ts">
+  import { onMount, onDestroy } from 'svelte';
+  import { cwStore } from '$lib/continueWatchingStore.svelte.js';
+  import { getEntry, isResumable } from '$lib/continueWatching.js';
+
   let { data } = $props();
 
   const video = $derived(data.video);
 
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | null = null;
+
+  let videoEl: HTMLVideoElement | null = null;
+  let lastSave = 0;
 
   function buildSubtitle(): string {
     if (video.type === 'anime' && video.episode != null) {
@@ -31,6 +38,49 @@
       // clipboard access denied — silently fail
     }
   }
+
+  function handleLoadedMetadata() {
+    if (!videoEl) return;
+    const entry = getEntry(video.id);
+    if (entry && isResumable(entry)) {
+      videoEl.currentTime = entry.progress;
+    }
+  }
+
+  function handleTimeUpdate() {
+    if (!videoEl) return;
+    const now = Date.now();
+    if (now - lastSave > 3000) {
+      lastSave = now;
+      cwStore.set(video.id, videoEl.currentTime, videoEl.duration);
+    }
+  }
+
+  function handleEnded() {
+    cwStore.remove(video.id);
+  }
+
+  function handlePause() {
+    if (!videoEl) return;
+    cwStore.set(video.id, videoEl.currentTime, videoEl.duration);
+  }
+
+  function handleBeforeUnload() {
+    if (!videoEl) return;
+    cwStore.set(video.id, videoEl.currentTime, videoEl.duration);
+  }
+
+  onMount(() => {
+    cwStore.load();
+    window.addEventListener('beforeunload', handleBeforeUnload);
+  });
+
+  onDestroy(() => {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    }
+    if (copyTimer) clearTimeout(copyTimer);
+  });
 </script>
 
 <div class="px-4 sm:px-6 py-8 max-w-5xl mx-auto">
@@ -59,10 +109,15 @@
   <div class="rounded-xl overflow-hidden border border-border bg-black">
     <!-- svelte-ignore a11y_media_has_caption -->
     <video
+      bind:this={videoEl}
       controls
       preload="none"
       src={video.streamUrl}
       class="w-full aspect-video bg-black"
+      onloadedmetadata={handleLoadedMetadata}
+      ontimeupdate={handleTimeUpdate}
+      onended={handleEnded}
+      onpause={handlePause}
     ></video>
   </div>
 

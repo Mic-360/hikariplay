@@ -1,7 +1,32 @@
 <script lang="ts">
+  import Fuse from 'fuse.js';
   import LibraryGrid from '$lib/components/LibraryGrid.svelte';
+  import SearchBar from '$lib/components/SearchBar.svelte';
+  import ContinueWatchingRow from '$lib/components/ContinueWatchingRow.svelte';
+  import { cwStore } from '$lib/continueWatchingStore.svelte.js';
+  import { onMount } from 'svelte';
 
   const { data } = $props();
+
+  const videos = $derived(data.videos ?? []);
+
+  let query = $state('');
+
+  const fuse = $derived(
+    new Fuse(videos, {
+      keys: ['name', 'parsedTitle'],
+      threshold: 0.35,
+      ignoreLocation: true,
+    })
+  );
+
+  const filtered = $derived(
+    query.trim() ? fuse.search(query).map((r) => r.item) : videos
+  );
+
+  onMount(() => {
+    cwStore.load();
+  });
 </script>
 
 <div class="px-4 sm:px-6 py-8 max-w-screen-2xl mx-auto">
@@ -16,13 +41,23 @@
       </button>
     </div>
   {:else}
-    <div class="mb-6 flex items-baseline gap-3">
+    <!-- Page heading row -->
+    <div class="mb-4 flex items-baseline gap-3">
       <h1 class="text-xl font-semibold tracking-tight text-text">Library</h1>
-      {#if data.videos.length > 0}
-        <span class="text-sm text-muted">{data.videos.length} title{data.videos.length === 1 ? '' : 's'}</span>
+      {#if videos.length > 0}
+        <span class="text-sm text-muted">{videos.length} title{videos.length === 1 ? '' : 's'}</span>
       {/if}
     </div>
 
-    <LibraryGrid videos={data.videos} />
+    <!-- Search input -->
+    <div class="mb-6">
+      <SearchBar bind:value={query} />
+    </div>
+
+    <!-- Continue Watching row (unaffected by search) -->
+    <ContinueWatchingRow {videos} />
+
+    <!-- Library grid (filtered by search) -->
+    <LibraryGrid videos={filtered} />
   {/if}
 </div>

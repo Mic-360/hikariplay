@@ -3,7 +3,7 @@
   import { getPosterClient } from '$lib/poster.js';
   import type { Video } from '$lib/types.js';
 
-  let { video }: { video: Video } = $props();
+  let { video, progressPct }: { video: Video; progressPct?: number } = $props();
 
   let posterUrl = $state<string | null>(null);
   let posterLoaded = $state(false);
@@ -81,6 +81,13 @@
         </svg>
       </div>
     </div>
+
+    <!-- Progress bar (shown when progressPct is provided) -->
+    {#if progressPct != null}
+      <div class="absolute inset-x-0 bottom-0 h-1 bg-border">
+        <div class="h-full bg-accent" style:width="{progressPct}%"></div>
+      </div>
+    {/if}
   </div>
 
   <!-- Title + subtitle below poster -->
