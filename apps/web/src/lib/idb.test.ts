@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto';
-import { describe, it, expect, beforeEach } from 'vitest';
-import { readVideoList, writeVideoList, readPoster, writePoster } from './idb.js';
+import { describe, expect, it } from 'vitest';
+import { readPoster, readVideoList, writePoster, writeVideoList } from './idb.js';
 
 // Reset the memoized dbPromise between tests so each test gets a fresh DB state.
 // We do this by re-importing the module with a fresh fake-indexeddb instance
