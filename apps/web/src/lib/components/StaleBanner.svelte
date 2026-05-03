@@ -22,9 +22,9 @@
   const relative = $derived(fetchedAt != null ? formatRelative(fetchedAt) : '');
 </script>
 
-<div class="border-l-2 border-accent bg-surface/70 py-3 px-5 flex flex-wrap items-center justify-between gap-4 text-sm mb-8">
+<div class="card-surface py-3 px-5 flex flex-wrap items-center justify-between gap-4 text-sm mb-8 rounded-[1.5rem]">
   <div class="flex items-center gap-3">
-    <span class="kbd-tag text-accent">Cached</span>
+    <span class="kbd-tag text-accent">Cached ／ 保存</span>
     <span class="text-muted">
       Couldn't reach Drive — showing the last successful catalogue.
       {#if relative}<span class="text-text/70">Fetched {relative}.</span>{/if}

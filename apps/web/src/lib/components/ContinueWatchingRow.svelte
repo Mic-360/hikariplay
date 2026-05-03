@@ -26,8 +26,8 @@
     <div class="flex items-end justify-between gap-4 mb-5">
       <div>
         <p class="kbd-tag mb-1">§ i — Pick up where you left</p>
-        <h2 class="font-serif text-3xl sm:text-4xl leading-none">
-          Continue <span class="italic text-accent">watching</span>
+        <h2 class="font-sans text-3xl sm:text-5xl font-semibold tracking-[-0.06em] leading-none">
+          Continue <span class="font-serif italic text-accent tracking-normal">watching</span>
         </h2>
       </div>
       <span class="kbd-tag hidden sm:inline">{resumable.length} reel{resumable.length === 1 ? '' : 's'}</span>
