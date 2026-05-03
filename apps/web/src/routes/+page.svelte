@@ -19,26 +19,26 @@
     {
       no: '01',
       jp: '索引',
-      title: 'Indexed from Drive',
-      body: 'Drop a public Google Drive folder ID and HikariPlay walks the tree, parses every filename and turns it into a curated catalog.',
+      title: 'Drive becomes a shelf',
+      body: 'Point HikariPlay at one public folder. It walks the tree, reads the names, and arranges every file like a quiet collector would.',
     },
     {
       no: '02',
       jp: '映写',
-      title: 'Streams direct',
-      body: 'Plays in-browser over HTML5 video, or hand the stream URL to VLC for the heavy codecs and 4K rips your browser refuses.',
+      title: 'Projection stays simple',
+      body: 'Watch in the browser when the codec behaves. Send the same reel to VLC when the cut is heavy, old, or wonderfully inconvenient.',
     },
     {
       no: '03',
       jp: '装丁',
-      title: 'Posters, automatic',
-      body: 'AniList and OMDb cover art are fetched on first sight, cached, and falls back gracefully to Drive thumbnails when offline.',
+      title: 'Posters arrive softly',
+      body: 'Anime and film artwork is fetched once, cached nearby, and allowed to fail gracefully into a restrained Drive thumbnail.',
     },
     {
       no: '04',
       jp: '記録',
-      title: 'Resume where you left',
-      body: 'Continue Watching lives in IndexedDB on your device. No accounts, no servers, no telemetry — just a bookmark in time.',
+      title: 'Progress never leaves',
+      body: 'Continue watching lives on the device in IndexedDB. No account, no remote profile, no little data ghost following you around.',
     },
   ];
 
