@@ -22,19 +22,16 @@
   const relative = $derived(fetchedAt != null ? formatRelative(fetchedAt) : '');
 </script>
 
-<div
-  class="bg-surface-2 border-l-2 border-accent-2 rounded-md py-2 px-4 flex items-center justify-between text-sm mb-4"
->
-  <span class="text-muted">
-    Showing cached library — couldn't reach Drive.{#if relative}&nbsp;Cached {relative}.{/if}
-  </span>
+<div class="border-l-2 border-accent bg-surface/70 py-3 px-5 flex flex-wrap items-center justify-between gap-4 text-sm mb-8">
+  <div class="flex items-center gap-3">
+    <span class="kbd-tag text-accent">Cached</span>
+    <span class="text-muted">
+      Couldn't reach Drive — showing the last successful catalogue.
+      {#if relative}<span class="text-text/70">Fetched {relative}.</span>{/if}
+    </span>
+  </div>
 
   {#if onRetry}
-    <button
-      onclick={onRetry}
-      class="text-accent hover:underline ml-4 shrink-0"
-    >
-      Retry
-    </button>
+    <button onclick={onRetry} class="btn-ghost">Retry</button>
   {/if}
 </div>
