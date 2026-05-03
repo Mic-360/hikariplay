@@ -11,6 +11,14 @@
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | null = null;
 
+  // Build an absolute URL so VLC (and other external players) can resolve it
+  // against the correct origin when pasted outside the browser tab.
+  const absoluteUrl = $derived(
+    typeof location !== 'undefined'
+      ? new URL(video.streamUrl, location.href).href
+      : video.streamUrl,
+  );
+
   let videoEl = $state<HTMLVideoElement | null>(null);
   let lastSave = 0;
 
@@ -32,7 +40,7 @@
 
   async function copyStreamUrl() {
     try {
-      await navigator.clipboard.writeText(video.streamUrl);
+      await navigator.clipboard.writeText(absoluteUrl);
       copied = true;
       if (copyTimer) clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
@@ -162,7 +170,7 @@
 
     <div class="mt-1">
       <code class="block text-xs text-muted font-mono break-all leading-relaxed">
-        {video.streamUrl}
+        {absoluteUrl}
       </code>
     </div>
   </div>

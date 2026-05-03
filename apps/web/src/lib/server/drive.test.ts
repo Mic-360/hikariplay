@@ -59,9 +59,7 @@ describe('listVideosRecursive', () => {
     expect(videos).toHaveLength(2);
     expect(videos[0].id).toBe('v1');
     expect(videos[0].path).toBe('');
-    expect(videos[0].streamUrl).toBe(
-      'https://drive.google.com/uc?export=download&id=v1',
-    );
+    expect(videos[0].streamUrl).toBe('/api/stream/v1');
     expect(videos[0].thumbnailUrl).toBe(
       'https://lh3.googleusercontent.com/thumb1',
     );

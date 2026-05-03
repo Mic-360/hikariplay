@@ -119,7 +119,7 @@ export async function listVideosRecursive(folderId: string): Promise<Video[]> {
           parsedTitle: parsed.title,
           type,
           path: pathPrefix,
-          streamUrl: `https://drive.google.com/uc?export=download&id=${file.id}`,
+          streamUrl: `/api/stream/${file.id}`,
           thumbnailUrl: file.thumbnailLink
             ? file.thumbnailLink
             : `https://drive.google.com/thumbnail?id=${file.id}&sz=w480`,

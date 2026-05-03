@@ -21,9 +21,7 @@ describe('listVideosRecursive — live integration', () => {
         expect(typeof v.name).toBe('string');
         expect(v.name.length).toBeGreaterThan(0);
 
-        expect(v.streamUrl).toMatch(
-          /^https:\/\/drive\.google\.com\/uc\?export=download&id=/,
-        );
+        expect(v.streamUrl).toBe(`/api/stream/${v.id}`);
 
         expect(['anime', 'movie']).toContain(v.type);
       }
