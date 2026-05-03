@@ -175,8 +175,8 @@
           <span class="kbd-tag text-text/70">{subtitle}</span>
         {/if}
       </div>
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
-        <span class="italic">{video.parsedTitle}</span>
+      <h1 class="apple-title font-sans text-4xl sm:text-5xl lg:text-7xl font-semibold max-w-5xl">
+        {video.parsedTitle}
       </h1>
     </div>
     <div class="lg:col-span-3 lg:text-right">
