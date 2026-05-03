@@ -298,10 +298,10 @@
 
     <!-- Metadata sidebar -->
     <aside class="lg:col-span-3 lg:pl-2">
-      <div class="border border-border bg-surface/60 p-5">
+      <div class="card-surface p-5 rounded-[2rem]">
         <p class="kbd-tag mb-4">Programme notes</p>
 
-        <dl class="divide-y divide-border text-sm">
+        <dl class="divide-y divide-white/10 text-sm">
           <div class="py-3 flex items-baseline justify-between gap-3">
             <dt class="kbd-tag">Type</dt>
             <dd class="text-text/90 font-sans">{typeLabel}</dd>
