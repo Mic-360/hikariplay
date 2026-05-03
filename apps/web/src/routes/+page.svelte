@@ -320,15 +320,21 @@
 </section>
 
 <!-- ─── FINAL CTA — oversized ──────────────────────────────── -->
-<section class="relative border-t border-border overflow-hidden">
+<section class="relative border-t border-white/10 overflow-hidden aurora-bg">
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen [mask-image:radial-gradient(circle_at_center,black,transparent_72%)]"
+    style="background-image: url('/generated/hikari-hero-cinema.png');"
+  ></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-bg/50"></div>
   <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-24 sm:py-32 text-center">
     <p class="kbd-tag mb-6">§ v — The doors are open</p>
-    <h2 class="font-serif text-5xl sm:text-7xl lg:text-[7rem] leading-none">
-      Lights. <span class="italic text-accent">Camera.</span><br>
-      <span class="italic text-accent-2">再生.</span>
+    <h2 class="apple-title font-sans text-5xl sm:text-7xl lg:text-[7rem] font-semibold">
+      Lights down.<br>
+      <span class="font-serif italic text-accent tracking-normal">再生</span> begins.
     </h2>
     <p class="mt-8 text-muted max-w-md mx-auto">
-      Your archive is ready. The seats are velvet. The popcorn is your problem.
+      Your archive is ready. The room is quiet. The popcorn remains your department.
     </p>
     <a href="/gallery" class="btn-accent mt-10">
       Walk into the gallery
