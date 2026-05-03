@@ -4,6 +4,7 @@
   import { getEntry, isResumable } from '$lib/continueWatching.js';
   import { getPosterClient } from '$lib/poster.js';
   import ErrorState from '$lib/components/ErrorState.svelte';
+  import { gsap } from '$lib/gsap.js';
 
   let { data } = $props();
 
@@ -112,6 +113,8 @@
 
   const progressPct = $derived(duration > 0 ? Math.round((currentTime / duration) * 100) : 0);
 
+  let gsapCleanup: (() => void) | null = null;
+
   onMount(() => {
     cwStore.load();
     window.addEventListener('beforeunload', handleBeforeUnload);
@@ -119,6 +122,60 @@
     getPosterClient(video).then((r) => {
       if (r.url) posterUrl = r.url;
     });
+
+    // GSAP entrance animations
+    const ctx = gsap.context(() => {
+      // Breadcrumb fade
+      gsap.from('.watch-breadcrumb', {
+        y: -16,
+        opacity: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+      });
+
+      // Header entrance
+      gsap.from('.watch-header', {
+        y: 32,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.1,
+        ease: 'power3.out',
+      });
+
+      // Player scale-in
+      gsap.from('.watch-player', {
+        scale: 0.94,
+        opacity: 0,
+        y: 24,
+        duration: 1,
+        delay: 0.2,
+        ease: 'power3.out',
+      });
+
+      // Sidebar slide
+      gsap.from('.watch-sidebar', {
+        x: 40,
+        opacity: 0,
+        duration: 0.8,
+        delay: 0.35,
+        ease: 'power3.out',
+      });
+
+      // Action bar scroll reveal
+      gsap.from('.watch-actions', {
+        y: 48,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.watch-actions',
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+    gsapCleanup = () => ctx.revert();
   });
 
   onDestroy(() => {
@@ -126,6 +183,7 @@
       window.removeEventListener('beforeunload', handleBeforeUnload);
     }
     if (copyTimer) clearTimeout(copyTimer);
+    gsapCleanup?.();
   });
 </script>
 
@@ -157,7 +215,7 @@
 <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-16">
 
   <!-- Breadcrumb -->
-  <div class="flex items-center gap-3 text-[0.72rem] tracking-[0.18em] uppercase font-mono text-muted mb-8 flex-wrap">
+  <div class="watch-breadcrumb flex items-center gap-3 text-[0.72rem] tracking-[0.18em] uppercase font-mono text-muted mb-8 flex-wrap">
     <a href="/" class="hover:text-accent transition-colors">光 Home</a>
     <span class="opacity-50">／</span>
     <a href="/gallery" class="hover:text-accent transition-colors">棚 Library</a>
@@ -166,7 +224,7 @@
   </div>
 
   <!-- Header strip -->
-  <header class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7 items-end">
+  <header class="watch-header grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7 items-end">
     <div class="lg:col-span-9">
       <div class="flex items-center gap-3 mb-3 flex-wrap">
         <span class="kbd-tag text-accent">● Now Playing</span>
@@ -188,7 +246,7 @@
   <!-- Projection room -->
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
     <!-- Player column -->
-    <div class="lg:col-span-9">
+    <div class="watch-player lg:col-span-9">
       <div aria-hidden="true" class="filmstrip h-3"></div>
 
       <div class="vignette relative bg-black border-x border-white/10 rounded-[1.75rem] overflow-hidden shadow-[0_40px_120px_-60px_rgba(0,0,0,0.95)]">
@@ -234,9 +292,9 @@
       <div aria-hidden="true" class="filmstrip h-3"></div>
 
       <!-- Action bar -->
-      <section class="mt-8 card-surface p-5 sm:p-6 rounded-[2rem]">
+      <section class="watch-actions mt-8 card-surface p-5 sm:p-6 rounded-[2rem]">
         <div class="flex items-center gap-3 mb-4">
-          <span class="kbd-tag text-accent">§ External projection</span>
+          <span class="kbd-tag text-accent">External projection</span>
           <span class="h-px flex-1 anime-hairline"></span>
           <span class="kbd-tag">VLC handoff</span>
         </div>
@@ -297,7 +355,7 @@
     </div>
 
     <!-- Metadata sidebar -->
-    <aside class="lg:col-span-3 lg:pl-2">
+    <aside class="watch-sidebar lg:col-span-3 lg:pl-2">
       <div class="card-surface p-5 rounded-[2rem]">
         <p class="kbd-tag mb-4">Programme notes</p>
 
