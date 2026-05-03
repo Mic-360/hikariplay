@@ -1,7 +1,6 @@
 <div align="center">
-<br/><br/>
 
-<h1>光 HikariPlay</h1>
+# 光 HikariPlay
 
 <p><strong>A private cinema for the films you actually own.</strong></p>
 
@@ -86,18 +85,6 @@ The architecture is deliberately lean. There are no background workers, no queue
 ### Player — VLC handoff & stream URL
 
 <img src="docs/screenshots/06-player-actions.png" alt="Player page — Play in VLC and Copy URL buttons" width="100%" />
-
-> **Demo video**: Drop a recording of the full flow into `docs/demo.mp4` and it will appear inline:
->
-> ```html
-> <video
->   src="docs/demo.mp4"
->   controls
->   width="100%"
-> ></video>
-> ```
->
-> _(GitHub does not render `<video>` in Markdown — host the recording on YouTube or Loom and link it here.)_
 
 ---
 
@@ -367,5 +354,12 @@ Built with **Tailwind CSS v4** using custom `@theme` tokens and `@utility` direc
 
 <div align="center">
   <p>光 — a private cinema</p>
+  <p>Designed by
+
+  [Bhaumic](https://bhaumicsingh.bio)
+
+  built by Claude.
+
+  </p>
   <p><sub>No login. No tracking. No buffering excuses.</sub></p>
 </div>
