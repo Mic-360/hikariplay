@@ -10,7 +10,7 @@ COPY apps/web/package.json apps/web/
 COPY packages/env/package.json packages/env/
 COPY packages/config/package.json packages/config/
 
-RUN bun install --frozen-lockfile --ignore-scripts
+RUN bun install --frozen-lockfile
 
 # Copy the actual source
 COPY apps/web apps/web
