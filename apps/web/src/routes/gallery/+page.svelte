@@ -8,8 +8,9 @@
   import { cwStore } from '$lib/continueWatchingStore.svelte.js';
   import { readVideoList, writeVideoList } from '$lib/idb.js';
   import { invalidateAll } from '$app/navigation';
-  import { onMount } from 'svelte';
+  import { onMount, onDestroy } from 'svelte';
   import type { Video, ContentType } from '$lib/types.js';
+  import { gsap, ScrollTrigger } from '$lib/gsap.js';
 
   const { data } = $props();
 
@@ -57,6 +58,8 @@
     await invalidateAll();
   }
 
+  let cleanups: (() => void)[] = [];
+
   onMount(async () => {
     cwStore.load();
 
@@ -72,11 +75,57 @@
     } else {
       await writeVideoList({ videos: data.videos ?? [], fetchedAt: Date.now() });
     }
+
+    // GSAP animations
+    const ctx = gsap.context(() => {
+      // Gallery header stagger
+      gsap.from('.gallery-header-content > *', {
+        y: 32,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+      });
+
+      // Toolbar entrance
+      gsap.from('.gallery-toolbar', {
+        y: 40,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.gallery-toolbar',
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        },
+      });
+
+      // Library grid cards stagger
+      gsap.from('.gallery-grid-wrap > *', {
+        y: 48,
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.7,
+        stagger: 0.06,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.gallery-grid-wrap',
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+      });
+    });
+    cleanups.push(() => ctx.revert());
+  });
+
+  onDestroy(() => {
+    cleanups.forEach((fn) => fn());
   });
 
   const filters: { id: 'all' | ContentType; label: string; jp: string }[] = [
     { id: 'all',   label: 'All',    jp: '全' },
-    { id: 'movie', label: 'Films',  jp: '映画' },
+    { id: 'movie', label: 'Movies', jp: '映画' },
     { id: 'anime', label: 'Anime',  jp: '動画' },
   ];
 </script>
@@ -105,11 +154,10 @@
     Gallery
   </div>
 
-  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-14 pb-12 relative">
+  <div class="gallery-header-content max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-16 pb-14 relative">
     <div class="flex items-center gap-4 mb-6">
-      <span class="kbd-tag">§ ii — The Catalogue</span>
-      <span class="h-px flex-1 anime-hairline max-w-[120px]"></span>
       <span class="kbd-tag text-accent">{counts.all} title{counts.all === 1 ? '' : 's'}</span>
+      <span class="h-px flex-1 anime-hairline max-w-[120px]"></span>
     </div>
 
     <div class="flex items-end justify-between flex-wrap gap-6">
@@ -135,7 +183,7 @@
     {/if}
 
     <!-- Toolbar: search + filter chips -->
-    <div class="mb-10 card-surface p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center rounded-[2rem]">
+    <div class="gallery-toolbar mb-10 card-surface p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center rounded-[2rem]">
       <div class="lg:col-span-7">
         <SearchBar bind:value={query} />
       </div>
@@ -176,7 +224,9 @@
         <p class="kbd-tag mt-3">Try another title, or clear the filter.</p>
       </div>
     {:else}
-      <LibraryGrid videos={filtered} />
+      <div class="gallery-grid-wrap">
+        <LibraryGrid videos={filtered} />
+      </div>
     {/if}
   {/if}
 </div>
