@@ -129,6 +129,19 @@
   });
 </script>
 
+<svelte:head>
+  <title>{video.parsedTitle} — HikariPlay</title>
+  <meta name="description" content="Watch {video.parsedTitle} in the HikariPlay private projection room." />
+</svelte:head>
+
+<div aria-hidden="true" class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+  <div
+    class="absolute inset-0 bg-cover bg-center opacity-25 mix-blend-screen blur-sm scale-105"
+    style="background-image: url('/generated/hikari-hero-cinema.png');"
+  ></div>
+  <div class="absolute inset-0 bg-bg/86"></div>
+</div>
+
 <!-- ─── BACKDROP — blurred poster behind everything ────────── -->
 {#if posterUrl}
   <div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -137,7 +150,7 @@
       alt=""
       class="absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-30"
     />
-    <div class="absolute inset-0 bg-bg/80"></div>
+    <div class="absolute inset-0 bg-bg/82"></div>
   </div>
 {/if}
 
