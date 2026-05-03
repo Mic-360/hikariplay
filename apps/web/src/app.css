@@ -1,111 +1,189 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────
-   HikariPlay — Midnight Cinema × Tokyo Print
+   HikariPlay — Apple-grade glass × Japanese anime cinema
    ───────────────────────────────────────────── */
 
 @theme {
-  /* Palette — warm theater darkness, bone paper, vermilion signature */
-  --color-bg: #0a0908;
-  --color-surface: #13110f;
-  --color-surface-2: #1c1916;
-  --color-border: #2a2622;
-  --color-text: #f3ecdf;
-  --color-muted: #8a8278;
-  --color-accent: #ff3b2f;
-  /* vermilion */
-  --color-accent-2: #7cf9ff;
-  /* jade glow */
-  --color-gold: #c9a55c;
-  --color-glow: oklch(0.85 0.18 200);
+  /* Palette — lacquer-black hardware, milky glass, restrained sakura vermilion */
+  --color-bg: #07090d;
+  --color-surface: #11151c;
+  --color-surface-2: #191f29;
+  --color-border: #2a313d;
+  --color-text: #f7f3ea;
+  --color-muted: #9aa1ad;
+  --color-accent: #f35f55;
+  --color-accent-2: #f35f55;
+  --color-gold: #d8c8a6;
+  --color-glow: oklch(0.74 0.13 28);
 
-  --font-sans: "Zen Kaku Gothic Antique", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", "Zen Kaku Gothic Antique", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scrollbar-color: color-mix(in oklch, var(--color-text) 18%, transparent) transparent;
 }
 
 html,
 body {
   font-feature-settings: "ss01", "calt";
-  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.012em;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% -10%,
+      color-mix(in oklch, var(--color-accent) 20%, transparent),
+      transparent 32rem),
+    radial-gradient(circle at 85% 5%, rgba(255, 255, 255, 0.09), transparent 34rem),
+    linear-gradient(180deg, #0b0e14 0%, var(--color-bg) 42%, #06070a 100%);
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-bg);
-}
-
-html {
-  scrollbar-color: #2a2622 transparent;
+  color: #07090d;
 }
 
 /* ── Utilities ────────────────────────────── */
 
 @utility glow {
-  text-shadow: 0 0 18px color-mix(in oklch, var(--color-accent-2) 65%, transparent);
+  text-shadow: 0 0 24px color-mix(in oklch, var(--color-accent) 42%, transparent);
 }
 
 @utility glow-vermilion {
-  text-shadow: 0 0 22px color-mix(in oklch, var(--color-accent) 55%, transparent);
+  text-shadow: 0 0 28px color-mix(in oklch, var(--color-accent) 44%, transparent);
 }
 
 @utility card-surface {
-  background-color: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-  border-radius: 0.125rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)),
+    color-mix(in oklch, var(--color-surface) 88%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.75rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 70px -36px rgba(0, 0, 0, 0.85),
+    0 12px 38px -28px color-mix(in oklch, var(--color-accent) 48%, transparent);
+  backdrop-filter: blur(28px) saturate(140%);
 }
 
 @utility btn-accent {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  background-color: var(--color-accent);
-  color: var(--color-bg);
+  gap: 0.5rem;
+  background: linear-gradient(180deg,
+      color-mix(in oklch, var(--color-accent) 96%, white 7%),
+      var(--color-accent));
+  color: #090b10;
   font-weight: 600;
-  padding: 0.7rem 1.2rem;
-  border-radius: 0.125rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  padding: 0.78rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 36px -18px color-mix(in oklch, var(--color-accent) 70%, transparent);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease;
 }
 
 @utility btn-accent {
   &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 10px 28px -10px color-mix(in oklch, var(--color-accent) 80%, transparent);
+    transform: translateY(-2px) scale(1.01);
+    filter: brightness(1.04);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      0 22px 46px -20px color-mix(in oklch, var(--color-accent) 82%, transparent);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.985);
   }
 }
 
 @utility btn-ghost {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  border: 1px solid var(--color-border);
-  background-color: transparent;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.045);
   color: var(--color-text);
   font-weight: 500;
-  padding: 0.7rem 1.2rem;
-  border-radius: 0.125rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: background-color 200ms ease, border-color 200ms ease;
+  padding: 0.78rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(18px) saturate(130%);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @utility btn-ghost {
   &:hover {
-    border-color: var(--color-text);
-    background-color: color-mix(in oklch, var(--color-text) 6%, transparent);
+    border-color: rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.09);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.985);
   }
 }
 
 @utility kbd-tag {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--color-muted);
+}
+
+@utility apple-title {
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+@utility body-copy {
+  max-width: 65ch;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+@utility glass-nav {
+  background: color-mix(in oklch, var(--color-bg) 58%, transparent);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 18px 60px -34px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(26px) saturate(160%);
+}
+
+@utility aurora-bg {
+  background:
+    radial-gradient(circle at 16% 18%,
+      color-mix(in oklch, var(--color-accent) 20%, transparent),
+      transparent 25rem),
+    radial-gradient(circle at 78% 8%, rgba(255, 255, 255, 0.13), transparent 28rem),
+    radial-gradient(circle at 54% 82%, rgba(216, 200, 166, 0.08), transparent 32rem);
+}
+
+@utility anime-hairline {
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+}
+
+@utility focus-ring {
+  outline: 2px solid color-mix(in oklch, var(--color-accent) 78%, white 12%);
+  outline-offset: 4px;
 }
 
 @utility tategaki {
