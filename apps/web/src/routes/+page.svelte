@@ -236,15 +236,15 @@
 </section>
 
 <!-- ─── SPECS — editorial two column ─────────────────────────── -->
-<section class="relative border-t border-border bg-surface/40">
+<section class="relative border-y border-white/10 bg-white/[0.025]">
   <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-20 sm:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12">
     <!-- Left: oversized pull quote -->
     <div class="lg:col-span-7 relative">
       <p class="kbd-tag mb-6">§ iii — Manifesto</p>
-      <blockquote class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-[1.15]">
+      <blockquote class="font-sans text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.06em] leading-[1.08] text-wrap:balance">
         <span class="text-accent text-6xl leading-none align-top mr-1 font-serif italic">“</span>
         Streaming services rent films the way restaurants rent forks.
-        <span class="italic text-accent-2">HikariPlay</span> is just the dining room
+        <span class="font-serif italic text-accent tracking-normal">HikariPlay</span> is just the dining room
         you already had — with the lights done right.
       </blockquote>
       <div class="mt-8 flex items-center gap-3">
@@ -254,9 +254,9 @@
     </div>
 
     <!-- Right: spec sheet -->
-    <aside class="lg:col-span-5 lg:pl-10 lg:border-l lg:border-border">
+    <aside class="lg:col-span-5 lg:pl-10 lg:border-l lg:border-white/10">
       <p class="kbd-tag mb-6">Tech sheet · v1.0</p>
-      <dl class="divide-y divide-border">
+      <dl class="divide-y divide-white/10">
         {#each specs as [k, v] (k)}
           <div class="flex items-baseline justify-between gap-6 py-3.5">
             <dt class="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted">{k}</dt>
