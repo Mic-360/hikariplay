@@ -220,11 +220,11 @@
         {/if}
 
         <!-- HUD strip beneath video -->
-        <div class="bg-bg/90 border-t border-border px-4 py-2.5 flex items-center gap-4 font-mono text-[0.7rem] tracking-widest text-text/80 relative z-[2]">
+        <div class="bg-bg/82 backdrop-blur-xl border-t border-white/10 px-4 py-2.5 flex items-center gap-4 font-mono text-[0.7rem] tracking-widest text-text/80 relative z-[2]">
           <span class="text-accent">REEL</span>
           <span>{fmtTime(currentTime)}</span>
-          <div class="flex-1 h-px bg-border relative">
-            <div class="absolute inset-y-0 left-0 bg-accent" style:width="{progressPct}%"></div>
+          <div class="flex-1 h-1 rounded-full bg-white/12 relative overflow-hidden">
+            <div class="absolute inset-y-0 left-0 rounded-full bg-accent" style:width="{progressPct}%"></div>
           </div>
           <span class="text-text/60">{fmtTime(duration)}</span>
           <span class="hidden sm:inline text-muted">{progressPct.toString().padStart(2, '0')}%</span>
