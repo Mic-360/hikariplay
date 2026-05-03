@@ -45,22 +45,32 @@
   }
 
   const subtitle = $derived(buildSubtitle());
+  const typeLabel = $derived(video.type === 'anime' ? 'Animation' : 'Feature Film');
+
+  function fmtTime(s: number): string {
+    if (!Number.isFinite(s) || s < 0) return '00:00';
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const sec = Math.floor(s % 60);
+    const mm = m.toString().padStart(2, '0');
+    const ss = sec.toString().padStart(2, '0');
+    return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
 
   async function copyStreamUrl() {
     try {
       await navigator.clipboard.writeText(absoluteUrl);
       copied = true;
       if (copyTimer) clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        copied = false;
-      }, 2000);
+      copyTimer = setTimeout(() => (copied = false), 2000);
     } catch {
-      // clipboard access denied — silently fail
+      // clipboard denied — silently fail
     }
   }
 
   function handleLoadedMetadata() {
     if (!videoEl) return;
+    duration = videoEl.duration;
     const entry = getEntry(video.id);
     if (entry && isResumable(entry)) {
       videoEl.currentTime = entry.progress;
@@ -69,6 +79,7 @@
 
   function handleTimeUpdate() {
     if (!videoEl) return;
+    currentTime = videoEl.currentTime;
     const now = Date.now();
     if (now - lastSave > 3000) {
       lastSave = now;
@@ -99,9 +110,15 @@
     videoKey++;
   }
 
+  const progressPct = $derived(duration > 0 ? Math.round((currentTime / duration) * 100) : 0);
+
   onMount(() => {
     cwStore.load();
     window.addEventListener('beforeunload', handleBeforeUnload);
+
+    getPosterClient(video).then((r) => {
+      if (r.url) posterUrl = r.url;
+    });
   });
 
   onDestroy(() => {
@@ -112,74 +129,213 @@
   });
 </script>
 
-<div class="px-4 sm:px-6 py-8 max-w-5xl mx-auto">
-  <!-- Back link -->
-  <a
-    href="/"
-    class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent transition-colors mb-6"
-  >
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    Library
-  </a>
+<!-- ─── BACKDROP — blurred poster behind everything ────────── -->
+{#if posterUrl}
+  <div aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <img
+      src={posterUrl}
+      alt=""
+      class="absolute inset-0 w-full h-full object-cover scale-110 blur-3xl opacity-30"
+    />
+    <div class="absolute inset-0 bg-bg/80"></div>
+  </div>
+{/if}
 
-  <!-- Title -->
-  <div class="mb-5">
-    <h1 class="text-2xl font-semibold tracking-tight text-text leading-snug">
-      {video.parsedTitle}
-    </h1>
-    {#if subtitle}
-      <p class="text-sm text-muted mt-1">{subtitle}</p>
-    {/if}
+<div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-12 pt-6 pb-16">
+
+  <!-- Breadcrumb -->
+  <div class="flex items-center gap-3 text-[0.72rem] tracking-[0.18em] uppercase font-mono text-muted mb-8 flex-wrap">
+    <a href="/" class="hover:text-accent transition-colors">索引 Index</a>
+    <span class="opacity-50">／</span>
+    <a href="/gallery" class="hover:text-accent transition-colors">展示 Gallery</a>
+    <span class="opacity-50">／</span>
+    <span class="text-text/80 truncate">再生 Now Playing</span>
   </div>
 
-  <!-- Video player or error -->
-  {#if !playbackFailed}
-    <div class="rounded-xl overflow-hidden border border-border bg-black">
-      {#key videoKey}
-        <!-- svelte-ignore a11y_media_has_caption -->
-        <video
-          bind:this={videoEl}
-          controls
-          preload="none"
-          src={video.streamUrl}
-          class="w-full aspect-video bg-black"
-          onloadedmetadata={handleLoadedMetadata}
-          ontimeupdate={handleTimeUpdate}
-          onended={handleEnded}
-          onpause={handlePause}
-          onerror={handleVideoError}
-        ></video>
-      {/key}
+  <!-- Header strip -->
+  <header class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-7 items-end">
+    <div class="lg:col-span-9">
+      <div class="flex items-center gap-3 mb-3 flex-wrap">
+        <span class="kbd-tag text-accent">● Now Playing</span>
+        <span class="kbd-tag">{typeLabel}</span>
+        {#if subtitle}
+          <span class="kbd-tag text-text/70">{subtitle}</span>
+        {/if}
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+        <span class="italic">{video.parsedTitle}</span>
+      </h1>
     </div>
-  {:else}
-    <ErrorState
-      title="Playback failed"
-      message="The video couldn't play in this browser. Try VLC."
-      onRetry={retryPlayback}
-    />
-  {/if}
+    <div class="lg:col-span-3 lg:text-right">
+      <p class="kbd-tag mb-1">Reel ID</p>
+      <p class="font-mono text-sm text-text/80 break-all">{video.id.slice(0, 18)}…</p>
+    </div>
+  </header>
 
-  <!-- Footer actions — always visible -->
-  <div class="mt-5 flex flex-col gap-3">
-    <div class="flex items-center gap-3">
-      <button
-        onclick={copyStreamUrl}
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-accent text-bg hover:shadow-[0_0_12px_var(--color-accent)] transition-shadow duration-200"
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3" />
-          <path d="M3 10H2.5A1.5 1.5 0 0 1 1 8.5V2.5A1.5 1.5 0 0 1 2.5 1H8.5A1.5 1.5 0 0 1 10 2.5V3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
-        </svg>
-        {copied ? 'Copied!' : 'Copy URL for VLC'}
-      </button>
+  <!-- Projection room -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Player column -->
+    <div class="lg:col-span-9">
+      <div aria-hidden="true" class="filmstrip h-3"></div>
+
+      <div class="vignette relative bg-black border-x border-border">
+        {#if !playbackFailed}
+          {#key videoKey}
+            <!-- svelte-ignore a11y_media_has_caption -->
+            <video
+              bind:this={videoEl}
+              controls
+              preload="metadata"
+              src={video.streamUrl}
+              poster={posterUrl ?? undefined}
+              class="block w-full aspect-video bg-black relative z-[2]"
+              onloadedmetadata={handleLoadedMetadata}
+              ontimeupdate={handleTimeUpdate}
+              onended={handleEnded}
+              onpause={handlePause}
+              onerror={handleVideoError}
+            ></video>
+          {/key}
+        {:else}
+          <div class="aspect-video flex items-center justify-center p-6">
+            <ErrorState
+              title="Playback failed"
+              message="The browser refused this codec. Open it in VLC instead — the buttons below have you covered."
+              onRetry={retryPlayback}
+            />
+          </div>
+        {/if}
+
+        <!-- HUD strip beneath video -->
+        <div class="bg-bg/90 border-t border-border px-4 py-2.5 flex items-center gap-4 font-mono text-[0.7rem] tracking-widest text-text/80 relative z-[2]">
+          <span class="text-accent">REEL</span>
+          <span>{fmtTime(currentTime)}</span>
+          <div class="flex-1 h-px bg-border relative">
+            <div class="absolute inset-y-0 left-0 bg-accent" style:width="{progressPct}%"></div>
+          </div>
+          <span class="text-text/60">{fmtTime(duration)}</span>
+          <span class="hidden sm:inline text-muted">{progressPct.toString().padStart(2, '0')}%</span>
+        </div>
+      </div>
+
+      <div aria-hidden="true" class="filmstrip h-3"></div>
+
+      <!-- Action bar -->
+      <section class="mt-8 card-surface p-5 sm:p-6">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="kbd-tag text-accent">§ External projection</span>
+          <span class="h-px flex-1 bg-border"></span>
+          <span class="kbd-tag">VLC handoff</span>
+        </div>
+
+        <p class="font-serif italic text-text/85 mb-5 max-w-2xl leading-relaxed text-lg">
+          For 4K rips, exotic codecs, or just bigger sound — hand the stream to a real player.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <a href={vlcUrl} class="btn-accent" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" />
+            </svg>
+            Play in VLC
+          </a>
+
+          <button onclick={copyStreamUrl} type="button" class="btn-ghost">
+            {#if copied}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2.5 7.5L6 11L12 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Copied to clipboard
+            {:else}
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M3 10H2.5A1.5 1.5 0 0 1 1 8.5V2.5A1.5 1.5 0 0 1 2.5 1H8.5A1.5 1.5 0 0 1 10 2.5V3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              Copy stream URL
+            {/if}
+          </button>
+
+          <span class="kbd-tag ml-auto hidden md:inline">
+            ↳ paste into VLC ▸ Open Network Stream
+          </span>
+        </div>
+
+        <!-- URL display -->
+        <label class="block">
+          <span class="kbd-tag">Stream URL</span>
+          <div class="mt-1.5 flex items-stretch border border-border bg-bg">
+            <code class="flex-1 px-3 py-2.5 font-mono text-[0.72rem] text-text/90 break-all leading-relaxed">
+              {absoluteUrl}
+            </code>
+            <button
+              type="button"
+              onclick={copyStreamUrl}
+              class="px-3 border-l border-border text-muted hover:text-accent hover:bg-surface transition-colors shrink-0"
+              aria-label="Copy URL"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M3 10H2.5A1.5 1.5 0 0 1 1 8.5V2.5A1.5 1.5 0 0 1 2.5 1H8.5A1.5 1.5 0 0 1 10 2.5V3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </label>
+      </section>
     </div>
 
-    <div class="mt-1">
-      <code class="block text-xs text-muted font-mono break-all leading-relaxed">
-        {absoluteUrl}
-      </code>
-    </div>
+    <!-- Metadata sidebar -->
+    <aside class="lg:col-span-3 lg:pl-2">
+      <div class="border border-border bg-surface/60 p-5">
+        <p class="kbd-tag mb-4">Programme notes</p>
+
+        <dl class="divide-y divide-border text-sm">
+          <div class="py-3 flex items-baseline justify-between gap-3">
+            <dt class="kbd-tag">Type</dt>
+            <dd class="text-text/90 font-sans">{typeLabel}</dd>
+          </div>
+          {#if video.type === 'anime'}
+            <div class="py-3 flex items-baseline justify-between gap-3">
+              <dt class="kbd-tag">Season</dt>
+              <dd class="text-text/90 font-mono">S{(video.season ?? 1).toString().padStart(2, '0')}</dd>
+            </div>
+            {#if video.episode != null}
+              <div class="py-3 flex items-baseline justify-between gap-3">
+                <dt class="kbd-tag">Episode</dt>
+                <dd class="text-text/90 font-mono">E{video.episode.toString().padStart(2, '0')}</dd>
+              </div>
+            {/if}
+          {/if}
+          {#if video.year != null}
+            <div class="py-3 flex items-baseline justify-between gap-3">
+              <dt class="kbd-tag">Year</dt>
+              <dd class="text-text/90 font-mono">{video.year}</dd>
+            </div>
+          {/if}
+          <div class="py-3 flex items-baseline justify-between gap-3">
+            <dt class="kbd-tag">Source</dt>
+            <dd class="text-text/90 font-mono">Drive</dd>
+          </div>
+          <div class="py-3">
+            <dt class="kbd-tag mb-1">Path</dt>
+            <dd class="text-text/80 font-mono text-[0.72rem] break-all leading-relaxed">{video.path || '/'}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="kbd-tag mb-1">Filename</dt>
+            <dd class="text-text/70 font-mono text-[0.7rem] break-all leading-relaxed">{video.name}</dd>
+          </div>
+        </dl>
+
+        <a href="/gallery" class="btn-ghost w-full justify-center mt-5">
+          ← Back to gallery
+        </a>
+      </div>
+
+      <!-- Decorative tategaki strip -->
+      <div class="hidden lg:flex justify-end mt-6 pr-1">
+        <span class="tategaki font-serif italic text-2xl text-accent/70">
+          上映中 · 光
+        </span>
+      </div>
+    </aside>
   </div>
 </div>
