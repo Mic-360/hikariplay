@@ -207,26 +207,26 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14 items-end">
       <div class="lg:col-span-5">
         <p class="kbd-tag mb-3">§ ii — Mechanism</p>
-        <h2 class="font-serif text-4xl sm:text-5xl leading-tight">
-          Four simple <span class="italic text-accent-2">moving parts</span>.
+        <h2 class="apple-title font-sans text-4xl sm:text-6xl font-semibold max-w-xl">
+          Four quiet moving parts.
         </h2>
       </div>
-      <p class="lg:col-span-6 lg:col-start-7 text-muted leading-relaxed">
+      <p class="lg:col-span-6 lg:col-start-7 text-muted body-copy">
         HikariPlay is deliberately small. One SvelteKit app. One Drive folder. A handful of public
-        APIs to dress the shelf. The rest is just careful typography and respect for your time.
+        APIs to dress the shelf. The rest is restraint, quick feedback, and respect for your time.
       </p>
     </div>
 
-    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {#each features as f, i (f.no)}
-        <li class="bg-bg p-7 sm:p-8 flex flex-col gap-5 group hover:bg-surface transition-colors duration-300">
+        <li class="card-surface p-7 sm:p-8 flex flex-col gap-5 group transition-transform duration-300 hover:-translate-y-1">
           <div class="flex items-baseline justify-between">
             <span class="font-mono text-accent text-sm tracking-widest">N°{f.no}</span>
-            <span class="font-serif italic text-3xl text-muted/60 group-hover:text-accent-2 transition-colors">
+            <span class="font-serif italic text-3xl text-muted/60 group-hover:text-accent transition-colors">
               {f.jp}
             </span>
           </div>
-          <h3 class="font-serif text-2xl leading-snug">{f.title}</h3>
+          <h3 class="font-sans text-2xl font-semibold tracking-[-0.05em] leading-tight">{f.title}</h3>
           <p class="text-sm text-muted leading-relaxed">{f.body}</p>
           <div class="mt-auto h-px w-8 bg-accent group-hover:w-full transition-[width] duration-500"></div>
         </li>
