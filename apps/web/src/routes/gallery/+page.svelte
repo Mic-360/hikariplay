@@ -146,15 +146,10 @@
           <button
             type="button"
             onclick={() => (typeFilter = f.id)}
-            class="group relative px-3.5 py-2 text-[0.72rem] tracking-[0.16em] uppercase font-medium border transition-colors"
-            class:border-accent={active}
-            class:text-text={active}
-            class:border-border={!active}
-            class:text-muted={!active}
-            class:hover:text-text={!active}
-            class:hover:border-text={!active}
+            aria-pressed={active}
+            class="group relative rounded-full px-3.5 py-2 text-[0.78rem] tracking-[-0.01em] font-medium border transition-all duration-200 {active ? 'border-white/20 bg-white/10 text-text' : 'border-white/10 text-muted hover:border-white/20 hover:bg-white/5 hover:text-text'}"
           >
-            <span class="font-mono text-[0.6rem] mr-1.5 opacity-70">{f.jp}</span>
+            <span class="font-serif italic text-[0.9rem] mr-1.5 opacity-80">{f.jp}</span>
             {f.label}
             <span class="ml-2 font-mono text-[0.6rem] opacity-60">
               {f.id === 'all' ? counts.all : counts[f.id]}
