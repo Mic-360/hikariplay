@@ -1,17 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" role="img"
 	aria-label="Abstract crimson anime cinema card">
 	<defs>
-		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+		<linearGradient id="cr-bg" x1="0" y1="0" x2="1" y2="1">
 			<stop offset="0" stop-color="#1b1116" />
 			<stop offset="0.48" stop-color="#2b151b" />
 			<stop offset="1" stop-color="#07090d" />
 		</linearGradient>
-		<radialGradient id="orb" cx="66%" cy="29%" r="56%">
+		<radialGradient id="cr-orb" cx="66%" cy="29%" r="56%">
 			<stop offset="0" stop-color="#ff746c" stop-opacity="0.82" />
 			<stop offset="0.38" stop-color="#f35f55" stop-opacity="0.26" />
 			<stop offset="1" stop-color="#f35f55" stop-opacity="0" />
 		</radialGradient>
-		<filter id="grain">
+		<radialGradient id="cr-pulse" cx="50%" cy="40%" r="30%">
+			<stop offset="0" stop-color="#ff948e" stop-opacity="0.4">
+				<animate attributeName="stop-opacity" values="0.4;0.7;0.4" dur="4s" repeatCount="indefinite" />
+			</stop>
+			<stop offset="1" stop-color="#ff746c" stop-opacity="0" />
+		</radialGradient>
+		<filter id="cr-grain">
 			<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"
 				stitchTiles="stitch" />
 			<feColorMatrix type="saturate" values="0" />
@@ -19,16 +25,61 @@
 				<feFuncA type="table" tableValues="0 0.09" />
 			</feComponentTransfer>
 		</filter>
+		<filter id="cr-glow">
+			<feGaussianBlur stdDeviation="12" />
+		</filter>
 	</defs>
-	<rect width="720" height="1040" rx="78" fill="url(#bg)" />
-	<rect width="720" height="1040" rx="78" fill="url(#orb)" />
+	<rect width="720" height="1040" rx="78" fill="url(#cr-bg)" />
+	<rect width="720" height="1040" rx="78" fill="url(#cr-orb)" />
+	<rect width="720" height="1040" rx="78" fill="url(#cr-pulse)" />
+
+	<!-- Animated sweep line -->
+	<line x1="0" y1="520" x2="720" y2="520" stroke="#ff746c" stroke-width="1" stroke-opacity="0.3">
+		<animate attributeName="y1" values="200;840;200" dur="8s" repeatCount="indefinite" />
+		<animate attributeName="y2" values="200;840;200" dur="8s" repeatCount="indefinite" />
+	</line>
+
+	<!-- Main crimson arc -->
 	<path d="M96 774C180 646 262 580 344 576c106-5 175 84 281 72" fill="none" stroke="#ff7a72"
-		stroke-width="18" stroke-linecap="round" opacity="0.9" />
+		stroke-width="18" stroke-linecap="round" opacity="0.9"
+		stroke-dasharray="600" stroke-dashoffset="600">
+		<animate attributeName="stroke-dashoffset" from="600" to="0" dur="3s" fill="freeze"
+			begin="0.2s" calcMode="spline" keySplines="0.4 0 0.2 1" />
+	</path>
+
+	<!-- Secondary arc -->
 	<path d="M118 214c88-74 196-101 303-76 54 12 104 38 148 78" fill="none" stroke="#f7efe7"
-		stroke-width="10" stroke-linecap="round" opacity="0.34" />
-	<circle cx="492" cy="330" r="118" fill="#f7efe7" opacity="0.1" />
+		stroke-width="10" stroke-linecap="round" opacity="0.34"
+		stroke-dasharray="500" stroke-dashoffset="500">
+		<animate attributeName="stroke-dashoffset" from="500" to="0" dur="2.8s" fill="freeze"
+			begin="0.6s" calcMode="spline" keySplines="0.4 0 0.2 1" />
+	</path>
+
+	<!-- Glowing orb with breathing animation -->
+	<circle cx="492" cy="330" r="118" fill="#f7efe7" opacity="0.1">
+		<animate attributeName="r" values="118;128;118" dur="6s" repeatCount="indefinite" />
+		<animate attributeName="opacity" values="0.1;0.16;0.1" dur="6s" repeatCount="indefinite" />
+	</circle>
+	<circle cx="492" cy="330" r="82" fill="#ff746c" opacity="0.12" filter="url(#cr-glow)">
+		<animate attributeName="r" values="82;96;82" dur="5s" repeatCount="indefinite" />
+		<animate attributeName="opacity" values="0.12;0.22;0.12" dur="5s" repeatCount="indefinite" />
+	</circle>
 	<circle cx="519" cy="308" r="82" fill="#0b0d12" opacity="0.58" />
+
+	<!-- Floating particles -->
+	<circle cx="200" cy="480" r="3" fill="#ff746c" opacity="0.6">
+		<animate attributeName="cy" values="480;440;480" dur="4s" repeatCount="indefinite" />
+		<animate attributeName="opacity" values="0.6;0.2;0.6" dur="4s" repeatCount="indefinite" />
+	</circle>
+	<circle cx="580" cy="660" r="2" fill="#f7efe7" opacity="0.4">
+		<animate attributeName="cy" values="660;620;660" dur="5.5s" repeatCount="indefinite" />
+		<animate attributeName="opacity" values="0.4;0.1;0.4" dur="5.5s" repeatCount="indefinite" />
+	</circle>
+	<circle cx="360" cy="200" r="2.5" fill="#ff948e" opacity="0.5">
+		<animate attributeName="cy" values="200;170;200" dur="3.8s" repeatCount="indefinite" />
+	</circle>
+
 	<rect x="68" y="68" width="584" height="904" rx="58" fill="none" stroke="#ffffff"
 		stroke-opacity="0.12" stroke-width="2" />
-	<rect width="720" height="1040" filter="url(#grain)" opacity="0.7" />
+	<rect width="720" height="1040" filter="url(#cr-grain)" opacity="0.7" />
 </svg>
