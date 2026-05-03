@@ -16,9 +16,9 @@ RUN bun install --frozen-lockfile
 COPY apps/web apps/web
 COPY packages packages
 
-# Build the SvelteKit app
+# Build the SvelteKit app (skip env validation — vars are injected at runtime)
 WORKDIR /app/apps/web
-RUN bun run build
+RUN SKIP_ENV_VALIDATION=true bun run build
 
 # --- runtime ---
 FROM node:20-alpine AS runtime
