@@ -276,14 +276,14 @@
         <!-- URL display -->
         <label class="block">
           <span class="kbd-tag">Stream URL</span>
-          <div class="mt-1.5 flex items-stretch border border-border bg-bg">
+          <div class="mt-1.5 flex items-stretch rounded-2xl border border-white/10 bg-bg/65 overflow-hidden">
             <code class="flex-1 px-3 py-2.5 font-mono text-[0.72rem] text-text/90 break-all leading-relaxed">
               {absoluteUrl}
             </code>
             <button
               type="button"
               onclick={copyStreamUrl}
-              class="px-3 border-l border-border text-muted hover:text-accent hover:bg-surface transition-colors shrink-0"
+              class="px-3 border-l border-white/10 text-muted hover:text-accent hover:bg-white/8 transition-colors shrink-0"
               aria-label="Copy URL"
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
