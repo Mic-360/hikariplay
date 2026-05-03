@@ -135,7 +135,7 @@
     {/if}
 
     <!-- Toolbar: search + filter chips -->
-    <div class="mb-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+    <div class="mb-10 card-surface p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center rounded-[2rem]">
       <div class="lg:col-span-7">
         <SearchBar bind:value={query} />
       </div>
