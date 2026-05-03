@@ -158,9 +158,9 @@
 
   <!-- Breadcrumb -->
   <div class="flex items-center gap-3 text-[0.72rem] tracking-[0.18em] uppercase font-mono text-muted mb-8 flex-wrap">
-    <a href="/" class="hover:text-accent transition-colors">索引 Index</a>
+    <a href="/" class="hover:text-accent transition-colors">光 Home</a>
     <span class="opacity-50">／</span>
-    <a href="/gallery" class="hover:text-accent transition-colors">展示 Gallery</a>
+    <a href="/gallery" class="hover:text-accent transition-colors">棚 Library</a>
     <span class="opacity-50">／</span>
     <span class="text-text/80 truncate">再生 Now Playing</span>
   </div>
