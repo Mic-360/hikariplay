@@ -13,7 +13,8 @@
 
   const { data } = $props();
 
-  let videos = $state<Video[]>([]);
+  // svelte-ignore state_referenced_locally
+  let videos = $state<Video[]>(data.videos ?? []);
   let stale = $state(false);
   let staleAt = $state<number | undefined>();
   let fatalError = $state(false);
