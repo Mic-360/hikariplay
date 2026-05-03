@@ -234,14 +234,14 @@
       <div aria-hidden="true" class="filmstrip h-3"></div>
 
       <!-- Action bar -->
-      <section class="mt-8 card-surface p-5 sm:p-6">
+      <section class="mt-8 card-surface p-5 sm:p-6 rounded-[2rem]">
         <div class="flex items-center gap-3 mb-4">
           <span class="kbd-tag text-accent">§ External projection</span>
-          <span class="h-px flex-1 bg-border"></span>
+          <span class="h-px flex-1 anime-hairline"></span>
           <span class="kbd-tag">VLC handoff</span>
         </div>
 
-        <p class="font-serif italic text-text/85 mb-5 max-w-2xl leading-relaxed text-lg">
+        <p class="text-text/85 mb-5 max-w-2xl leading-relaxed text-lg font-light">
           For 4K rips, exotic codecs, or just bigger sound — hand the stream to a real player.
         </p>
 
