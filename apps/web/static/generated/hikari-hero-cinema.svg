@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2752" height="1536" viewBox="0 0 2752 1536"
+	role="img" aria-label="Refined abstract private anime cinema hero artwork">
+	<defs>
+		<linearGradient id="room" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#05070a" />
+			<stop offset="0.42" stop-color="#0b0f16" />
+			<stop offset="0.72" stop-color="#171116" />
+			<stop offset="1" stop-color="#05070a" />
+		</linearGradient>
+		<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#121720" stop-opacity="0" />
+			<stop offset="0.58" stop-color="#181015" stop-opacity="0.45" />
+			<stop offset="1" stop-color="#06070a" />
+		</linearGradient>
+		<linearGradient id="beam" x1="0" y1="0.35" x2="1" y2="0.5">
+			<stop offset="0" stop-color="#f7efe7" stop-opacity="0.36" />
+			<stop offset="0.45" stop-color="#dbe5ee" stop-opacity="0.16" />
+			<stop offset="1" stop-color="#f7efe7" stop-opacity="0" />
+		</linearGradient>
+		<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.18" />
+			<stop offset="0.5" stop-color="#ffffff" stop-opacity="0.035" />
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0.1" />
+		</linearGradient>
+		<radialGradient id="vermilion" cx="74%" cy="48%" r="48%">
+			<stop offset="0" stop-color="#ff746c" stop-opacity="0.44" />
+			<stop offset="0.42" stop-color="#f35f55" stop-opacity="0.14" />
+			<stop offset="1" stop-color="#f35f55" stop-opacity="0" />
+		</radialGradient>
+		<filter id="blur24">
+			<feGaussianBlur stdDeviation="24" />
+		</filter>
+		<filter id="blur44">
+			<feGaussianBlur stdDeviation="44" />
+		</filter>
+		<filter id="grain">
+			<feTurbulence type="fractalNoise" baseFrequency="0.88" numOctaves="2"
+				stitchTiles="stitch" />
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncA type="table" tableValues="0 0.065" />
+			</feComponentTransfer>
+		</filter>
+		<clipPath id="poster">
+			<rect x="0" y="0" width="260" height="390" rx="34" />
+		</clipPath>
+	</defs>
+
+	<rect width="2752" height="1536" fill="url(#room)" />
+	<rect width="2752" height="1536" fill="url(#vermilion)" />
+
+	<!-- Deep editorial negative space on the left -->
+	<rect x="0" y="0" width="1220" height="1536" fill="#05070a" opacity="0.7" />
+	<path d="M0 610 1584 280v214L0 824z" fill="url(#beam)" opacity="0.82" />
+
+	<!-- Architectural back wall -->
+	<g opacity="0.92">
+		<path
+			d="M1450 220h986c78 0 142 64 142 142v602c0 78-64 142-142 142h-986c-78 0-142-64-142-142V362c0-78 64-142 142-142Z"
+			fill="#0d1118" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2" />
+		<path
+			d="M1516 284h854c56 0 102 46 102 102v492c0 56-46 102-102 102h-854c-56 0-102-46-102-102V386c0-56 46-102 102-102Z"
+			fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2" />
+		<path d="M1516 284h854c56 0 102 46 102 102v36H1414v-36c0-56 46-102 102-102Z" fill="#f7efe7"
+			opacity="0.08" />
+		<circle cx="2382" cy="352" r="10" fill="#ff746c" />
+	</g>
+
+	<!-- Shoji-inspired panels -->
+	<g opacity="0.72">
+		<rect x="1544" y="414" width="276" height="558" rx="54" fill="#11151c" stroke="#ffffff"
+			stroke-opacity="0.08" />
+		<rect x="1852" y="394" width="314" height="608" rx="58" fill="#171d27" stroke="#ffffff"
+			stroke-opacity="0.1" />
+		<rect x="2196" y="414" width="202" height="558" rx="48" fill="#161118" stroke="#ffffff"
+			stroke-opacity="0.08" />
+		<line x1="1878" y1="394" x2="1878" y2="1002" stroke="#ffffff" stroke-opacity="0.035" />
+		<line x1="2028" y1="394" x2="2028" y2="1002" stroke="#ffffff" stroke-opacity="0.035" />
+	</g>
+
+	<!-- Three small curated cel-art studies, not one big background image -->
+	<g transform="translate(1908 504)">
+		<g clip-path="url(#poster)">
+			<rect width="260" height="390" fill="#141a23" />
+			<circle cx="170" cy="142" r="98" fill="#eef3f6" opacity="0.18" />
+			<path d="M84 326c64-98 124-153 181-165" fill="none" stroke="#ff746c" stroke-width="20"
+				stroke-linecap="round" opacity="0.75" />
+			<path d="M56 108c88-58 166-74 238-47" fill="none" stroke="#f7efe7" stroke-width="10"
+				stroke-linecap="round" opacity="0.24" />
+		</g>
+		<rect width="260" height="390" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.16"
+			stroke-width="2" />
+	</g>
+	<g transform="translate(2212 492)">
+		<g clip-path="url(#poster)">
+			<rect width="260" height="390" fill="#181015" />
+			<circle cx="92" cy="88" r="92" fill="#f4c86a" opacity="0.16" />
+			<path d="M59 258c70-74 143-86 220-37" fill="none" stroke="#f7efe7" stroke-width="16"
+				stroke-linecap="round" opacity="0.23" />
+			<path d="M150 94c52 80 56 158 12 234" fill="none" stroke="#05070a" stroke-width="54"
+				stroke-linecap="round" opacity="0.7" />
+			<path d="M66 332h128" stroke="#ff746c" stroke-width="10" stroke-linecap="round" />
+		</g>
+		<rect width="260" height="390" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.16"
+			stroke-width="2" />
+	</g>
+	<g transform="translate(1630 552) rotate(-3 130 195)">
+		<g clip-path="url(#poster)">
+			<rect width="260" height="390" fill="#1b1116" />
+			<path d="M20 178 276 92v104L20 284z" fill="#f7efe7" opacity="0.16" />
+			<circle cx="166" cy="172" r="80" fill="#ff746c" opacity="0.18" />
+			<path d="M56 304c70-88 138-126 204-114" fill="none" stroke="#ff746c" stroke-width="14"
+				stroke-linecap="round" opacity="0.86" />
+		</g>
+		<rect width="260" height="390" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.16"
+			stroke-width="2" />
+	</g>
+
+	<!-- Vermilion accent rail and reflections -->
+	<path d="M1768 992h656" stroke="#ff746c" stroke-width="5" stroke-linecap="round" opacity="0.86" />
+	<path d="M1770 1016h650" stroke="#ff746c" stroke-width="18" stroke-linecap="round" opacity="0.2"
+		filter="url(#blur24)" />
+	<rect y="1048" width="2752" height="488" fill="url(#floor)" />
+	<path d="M1540 1126c340-35 686-27 1040 26" stroke="#ff746c" stroke-opacity="0.12"
+		stroke-width="42" filter="url(#blur44)" />
+
+	<!-- subtle frame/refinement -->
+	<rect x="1320" y="184" width="1278" height="986" rx="154" fill="none" stroke="#ffffff"
+		stroke-opacity="0.08" stroke-width="2" />
+	<rect width="2752" height="1536" filter="url(#grain)" opacity="0.8" />
+</svg>

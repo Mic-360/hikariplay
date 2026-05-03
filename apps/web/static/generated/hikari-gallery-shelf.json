@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.1-flash-image-preview",
+  "filename": "hikari-gallery-shelf.jpg",
+  "mimeType": "image/jpeg",
+  "aspectRatio": "21:9",
+  "imageSize": "2K",
+  "generatedAt": "2026-05-03T12:19:00.555Z",
+  "prompt": "Create original, non-IP anime-inspired website artwork for HikariPlay, a private anime and film archive. Visual language: Apple-designed premium product imagery, quiet Japanese cinema, lacquer-black glass, soft sakura vermilion glow, immaculate negative space, refined depth, realistic lighting, high-end editorial composition. No copyrighted characters, no recognizable anime franchise references, no brand logos, no UI screenshots, no readable text, no watermarks, no typography. Keep the image useful as a web background with clean areas for overlaid text. Gallery header image: a low, wide view of a private collector shelf with abstract anime Blu-ray cases and film reels behind frosted glass. Minimal Apple Store material discipline: black glass, brushed dark metal, soft reflections, paper-thin vermilion accent line, calm composition with empty space at center-left."
+}

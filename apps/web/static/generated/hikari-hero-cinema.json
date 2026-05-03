@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.1-flash-image-preview",
+  "filename": "hikari-hero-cinema.jpg",
+  "mimeType": "image/jpeg",
+  "aspectRatio": "16:9",
+  "imageSize": "2K",
+  "generatedAt": "2026-05-03T12:18:30.531Z",
+  "prompt": "Create original, non-IP anime-inspired website artwork for HikariPlay, a private anime and film archive. Visual language: Apple-designed premium product imagery, quiet Japanese cinema, lacquer-black glass, soft sakura vermilion glow, immaculate negative space, refined depth, realistic lighting, high-end editorial composition. No copyrighted characters, no recognizable anime franchise references, no brand logos, no UI screenshots, no readable text, no watermarks, no typography. Keep the image useful as a web background with clean areas for overlaid text. Hero image: a cinematic private screening room at midnight, viewed through a precise glass-device-like frame. Three elegant abstract anime poster slabs float in shallow depth of field, with a projector beam, dust motes, glossy black floor reflections, and a single vermilion light line. The left side should have generous dark negative space for a large headline. Ultra-clean, premium, photoreal-meets-subtle-anime-cel atmosphere."
+}

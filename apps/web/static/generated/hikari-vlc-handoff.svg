@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2752" height="1548" viewBox="0 0 2752 1548"
+	role="img" aria-label="Abstract browser to external player handoff artwork for HikariPlay">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#05070a" />
+			<stop offset="0.45" stop-color="#0a0d13" />
+			<stop offset="0.76" stop-color="#151017" />
+			<stop offset="1" stop-color="#05070a" />
+		</linearGradient>
+		<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.18" />
+			<stop offset="0.42" stop-color="#ffffff" stop-opacity="0.045" />
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0.1" />
+		</linearGradient>
+		<linearGradient id="beam" x1="0" y1="0.5" x2="1" y2="0.5">
+			<stop offset="0" stop-color="#f7efe7" stop-opacity="0" />
+			<stop offset="0.25" stop-color="#f7efe7" stop-opacity="0.22" />
+			<stop offset="0.58" stop-color="#ff746c" stop-opacity="0.2" />
+			<stop offset="1" stop-color="#ff746c" stop-opacity="0" />
+		</linearGradient>
+		<radialGradient id="accent" cx="72%" cy="54%" r="44%">
+			<stop offset="0" stop-color="#ff746c" stop-opacity="0.4" />
+			<stop offset="0.52" stop-color="#f35f55" stop-opacity="0.1" />
+			<stop offset="1" stop-color="#f35f55" stop-opacity="0" />
+		</radialGradient>
+		<radialGradient id="moon" cx="44%" cy="30%" r="38%">
+			<stop offset="0" stop-color="#e9f1f7" stop-opacity="0.32" />
+			<stop offset="0.48" stop-color="#dbe5ee" stop-opacity="0.08" />
+			<stop offset="1" stop-color="#dbe5ee" stop-opacity="0" />
+		</radialGradient>
+		<filter id="soft24">
+			<feGaussianBlur stdDeviation="24" />
+		</filter>
+		<filter id="soft42">
+			<feGaussianBlur stdDeviation="42" />
+		</filter>
+		<filter id="grain">
+			<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2"
+				stitchTiles="stitch" />
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncA type="table" tableValues="0 0.055" />
+			</feComponentTransfer>
+		</filter>
+		<clipPath id="windowClip">
+			<rect x="0" y="0" width="1040" height="650" rx="76" />
+		</clipPath>
+		<clipPath id="cardClip">
+			<rect x="0" y="0" width="260" height="370" rx="34" />
+		</clipPath>
+	</defs>
+
+	<rect width="2752" height="1548" fill="url(#bg)" />
+	<rect width="2752" height="1548" fill="url(#accent)" />
+	<rect width="2752" height="1548" fill="url(#moon)" />
+
+	<!-- quiet theatre architecture -->
+	<path d="M0 400h2752" stroke="#ffffff" stroke-opacity="0.045" />
+	<path d="M0 1096h2752" stroke="#ffffff" stroke-opacity="0.04" />
+	<path d="M1100 150V1394" stroke="#ffffff" stroke-opacity="0.035" />
+	<path d="M1800 120V1440" stroke="#ffffff" stroke-opacity="0.035" />
+	<rect x="0" y="1052" width="2752" height="496" fill="#020307" opacity="0.45" />
+
+	<!-- browser pane: simple, refined, no actual text -->
+	<g transform="translate(332 326)">
+		<rect x="-42" y="-42" width="1124" height="734" rx="96" fill="#ff746c" opacity="0.11"
+			filter="url(#soft42)" />
+		<rect width="1040" height="650" rx="76" fill="#0b0f16" stroke="#ffffff"
+			stroke-opacity="0.12" stroke-width="2" />
+		<rect x="22" y="22" width="996" height="606" rx="60" fill="url(#glass)" stroke="#ffffff"
+			stroke-opacity="0.08" />
+		<g clip-path="url(#windowClip)">
+			<path d="M0 106h1040" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2" />
+			<circle cx="82" cy="56" r="10" fill="#ff746c" opacity="0.9" />
+			<circle cx="122" cy="56" r="10" fill="#f7efe7" opacity="0.26" />
+			<circle cx="162" cy="56" r="10" fill="#f7efe7" opacity="0.16" />
+			<rect x="90" y="156" width="356" height="418" rx="44" fill="#111720" stroke="#ffffff"
+				stroke-opacity="0.08" />
+			<rect x="506" y="156" width="424" height="160" rx="40" fill="#ffffff" opacity="0.045" />
+			<rect x="506" y="356" width="424" height="72" rx="28" fill="#ffffff" opacity="0.035" />
+			<rect x="506" y="462" width="286" height="72" rx="28" fill="#ff746c" opacity="0.18" />
+			<path d="M112 508c128-160 254-215 378-166" fill="none" stroke="#ff746c"
+				stroke-width="22" stroke-linecap="round" opacity="0.78" />
+			<path d="M140 256c88-56 174-64 258-24" fill="none" stroke="#f7efe7" stroke-width="12"
+				stroke-linecap="round" opacity="0.22" />
+		</g>
+		<circle cx="520" cy="378" r="76" fill="#05070a" fill-opacity="0.55" stroke="#ffffff"
+			stroke-opacity="0.18" />
+		<path d="M496 331 568 378 496 425z" fill="#f7efe7" opacity="0.96" />
+	</g>
+
+	<!-- stream handoff ribbon -->
+	<path d="M1234 720C1422 640 1546 641 1684 724S1900 866 2110 752" fill="none" stroke="#ff746c"
+		stroke-width="10" stroke-linecap="round" opacity="0.78" />
+	<path d="M1234 720C1422 640 1546 641 1684 724S1900 866 2110 752" fill="none" stroke="#ff746c"
+		stroke-width="42" stroke-linecap="round" opacity="0.12" filter="url(#soft24)" />
+	<path d="M1170 612 2150 442v240L1170 852z" fill="url(#beam)" opacity="0.82" />
+
+	<!-- external player deck, abstract not branded -->
+	<g transform="translate(1788 460)">
+		<rect x="-76" y="-66" width="788" height="728" rx="112" fill="#ff746c" opacity="0.12"
+			filter="url(#soft42)" />
+		<rect width="650" height="588" rx="82" fill="#0b0d12" stroke="#ffffff" stroke-opacity="0.12"
+			stroke-width="2" />
+		<rect x="38" y="38" width="574" height="358" rx="62" fill="url(#glass)" stroke="#ffffff"
+			stroke-opacity="0.09" />
+		<path d="M102 150h448" stroke="#ffffff" stroke-opacity="0.06" />
+		<path d="M102 248h448" stroke="#ffffff" stroke-opacity="0.05" />
+		<circle cx="326" cy="218" r="96" fill="#f7efe7" opacity="0.07" />
+		<path d="M292 142 404 218 292 294z" fill="#ff746c" opacity="0.82" />
+		<rect x="76" y="438" width="498" height="66" rx="33" fill="#ffffff" opacity="0.055" />
+		<rect x="76" y="438" width="210" height="66" rx="33" fill="#ff746c" opacity="0.28" />
+		<circle cx="528" cy="471" r="9" fill="#f7efe7" opacity="0.62" />
+		<circle cx="488" cy="471" r="9" fill="#f7efe7" opacity="0.32" />
+	</g>
+
+	<!-- small abstract cel cards on far wall -->
+	<g transform="translate(1366 250)" opacity="0.82">
+		<g transform="rotate(-5 130 185)" clip-path="url(#cardClip)">
+			<rect width="260" height="370" fill="#111820" />
+			<circle cx="162" cy="128" r="76" fill="#e9f1f7" opacity="0.13" />
+			<path d="M48 292c72-88 140-124 204-108" fill="none" stroke="#ff746c" stroke-width="16"
+				stroke-linecap="round" />
+		</g>
+		<rect width="260" height="370" rx="34" fill="none" stroke="#ffffff" stroke-opacity="0.13" />
+	</g>
+
+	<!-- floor reflections -->
+	<path d="M330 1164c630-90 1276-78 2060 36" stroke="#ff746c" stroke-width="34"
+		stroke-linecap="round" opacity="0.09" filter="url(#soft42)" />
+	<path d="M466 1048h1860" stroke="#ffffff" stroke-opacity="0.055" />
+	<rect width="2752" height="1548" filter="url(#grain)" opacity="0.82" />
+</svg>

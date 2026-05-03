@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1040" viewBox="0 0 720 1040" role="img"
+	aria-label="Abstract moonlit anime cinema card">
+	<defs>
+		<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#eef3f6" stop-opacity="0.9" />
+			<stop offset="0.28" stop-color="#56606d" />
+			<stop offset="1" stop-color="#0a0c11" />
+		</linearGradient>
+		<linearGradient id="beam" x1="0" y1="0.35" x2="1" y2="0.6">
+			<stop offset="0" stop-color="#ffffff" stop-opacity="0.52" />
+			<stop offset="0.52" stop-color="#cbd7e2" stop-opacity="0.14" />
+			<stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+		</linearGradient>
+		<filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+			<feGaussianBlur stdDeviation="18" />
+		</filter>
+		<filter id="grain">
+			<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2"
+				stitchTiles="stitch" />
+			<feColorMatrix type="saturate" values="0" />
+			<feComponentTransfer>
+				<feFuncA type="table" tableValues="0 0.08" />
+			</feComponentTransfer>
+		</filter>
+	</defs>
+	<rect width="720" height="1040" rx="78" fill="url(#bg)" />
+	<path d="M-38 362 758 208v190L-38 562z" fill="url(#beam)" />
+	<ellipse cx="334" cy="468" rx="150" ry="196" fill="#05070b" opacity="0.72" />
+	<path d="M426 198c93 92 114 222 62 390-31 101-32 184-3 251" fill="none" stroke="#f2f7fb"
+		stroke-width="34" stroke-linecap="round" opacity="0.24" filter="url(#soft)" />
+	<path d="M226 781c80-39 171-46 272-22" fill="none" stroke="#f35f55" stroke-width="14"
+		stroke-linecap="round" opacity="0.78" />
+	<circle cx="204" cy="191" r="74" fill="#f7efe7" opacity="0.16" />
+	<rect x="68" y="68" width="584" height="904" rx="58" fill="none" stroke="#ffffff"
+		stroke-opacity="0.16" stroke-width="2" />
+	<rect width="720" height="1040" filter="url(#grain)" opacity="0.75" />
+</svg>

@@ -1,0 +1,15 @@
+{
+	"model": "gemini-3.1-flash-image-preview",
+	"assets": [
+		"hikari-hero-cinema.png",
+		"hikari-hero-cinema.svg",
+		"hikari-hero-cinema.jpg",
+		"hikari-gallery-shelf.jpg",
+		"hikari-vlc-handoff.png",
+		"hikari-vlc-handoff.svg",
+		"hikari-card-crimson.svg",
+		"hikari-card-moon.svg",
+		"hikari-card-gold.svg"
+	],
+	"notes": "Generated via Gemini API for HikariPlay hero, gallery, projection ambience, and social preview use. All images include SynthID watermark."
+}
