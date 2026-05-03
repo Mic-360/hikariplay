@@ -85,7 +85,7 @@
   <title>Library — HikariPlay</title>
   <meta
     name="description"
-    content="Browse, search, filter, and resume your private anime and film library." />
+    content="Browse, search, filter, and resume your private anime and movie library." />
 </svelte:head>
 
 <!-- ─── EDITORIAL HEADER ─────────────────────────────────────── -->

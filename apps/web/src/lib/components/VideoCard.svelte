@@ -32,7 +32,7 @@
       : `N°${video.id.slice(-3).toUpperCase()}`,
   );
 
-  const typeLabel = $derived(video.type === 'anime' ? 'ANIME' : 'FILM');
+  const typeLabel = $derived(video.type === 'anime' ? 'ANIME' : 'MOVIE');
 
   onMount(() => {
     getPosterClient(video).then((result) => {

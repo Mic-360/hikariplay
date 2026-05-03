@@ -45,7 +45,7 @@
   }
 
   const subtitle = $derived(buildSubtitle());
-  const typeLabel = $derived(video.type === 'anime' ? 'Animation' : 'Feature Film');
+  const typeLabel = $derived(video.type === 'anime' ? 'Anime' : 'Movie');
 
   function fmtTime(s: number): string {
     if (!Number.isFinite(s) || s < 0) return '00:00';

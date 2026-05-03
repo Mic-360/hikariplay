@@ -32,7 +32,7 @@
       no: '03',
       jp: '装丁',
       title: 'Posters arrive softly',
-      body: 'Anime and film artwork is fetched once, cached nearby, and allowed to fail gracefully into a restrained Drive thumbnail.',
+      body: 'Anime and movie artwork is fetched once, cached nearby, and allowed to fail gracefully into a restrained Drive thumbnail.',
     },
     {
       no: '04',
@@ -114,7 +114,7 @@
         <div class="reveal mt-9 grid grid-cols-1 md:grid-cols-12 gap-6 max-w-5xl [animation-delay:240ms]">
           <p class="md:col-span-8 body-copy text-lg sm:text-xl text-text/82 font-sans font-light">
             <span class="font-medium text-text">HikariPlay</span> turns one Google Drive folder into a calm,
-            poster-rich screening room for anime nights, film rips, and the rare file your browser politely refuses.
+            poster-rich screening room for streaming anime and movies, along with the rare file your browser politely refuses.
           </p>
           <div class="md:col-span-4 flex flex-col gap-3 md:items-end md:justify-end">
             <p class="kbd-tag md:text-right">No accounts · no tracking · local progress</p>
