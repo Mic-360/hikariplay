@@ -191,7 +191,7 @@
     <div class="lg:col-span-9">
       <div aria-hidden="true" class="filmstrip h-3"></div>
 
-      <div class="vignette relative bg-black border-x border-border">
+      <div class="vignette relative bg-black border-x border-white/10 rounded-[1.75rem] overflow-hidden shadow-[0_40px_120px_-60px_rgba(0,0,0,0.95)]">
         {#if !playbackFailed}
           {#key videoKey}
             <!-- svelte-ignore a11y_media_has_caption -->
