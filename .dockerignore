@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+.turbo
+.git
+.env
+.env.*
+!.env.example
+build
+dist
+.svelte-kit
+**/build
+**/dist
+**/.svelte-kit
+docs
+prompt.md
+*.log
+.claude

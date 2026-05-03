@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+      <feColorMatrix in="blur" type="matrix"
+        values="0 0 0 0 0.486
+                0 0 0 0 0.976
+                0 0 0 0 1
+                0 0 0 1 0" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="192" height="192" fill="#07080d" rx="24" />
+  <text
+    x="96" y="126"
+    font-family="serif"
+    font-size="96"
+    text-anchor="middle"
+    fill="#7cf9ff"
+    filter="url(#glow)"
+  >光</text>
+</svg>
