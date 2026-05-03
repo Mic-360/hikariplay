@@ -276,15 +276,15 @@
 </section>
 
 <!-- ─── HOW TO PLAY (VLC handoff) ────────────────────────────── -->
-<section class="relative border-t border-border">
+<section class="relative">
   <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-20 sm:py-28">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       <div class="lg:col-span-5">
         <p class="kbd-tag mb-3">§ iv — Two ways to project</p>
-        <h2 class="font-serif text-4xl sm:text-5xl leading-tight">
+        <h2 class="apple-title font-sans text-4xl sm:text-6xl font-semibold">
           Browser, or<br><span class="italic text-accent">VLC.</span>
         </h2>
-        <p class="mt-6 text-muted leading-relaxed max-w-md">
+        <p class="mt-6 text-muted body-copy max-w-md">
           Some files behave in a browser. Some demand a real player.
           Every title page hands you a one-tap copy of the stream URL —
           paste it into VLC's <em class="font-serif">“Open Network Stream”</em>
@@ -293,28 +293,18 @@
       </div>
 
       <!-- Mock player frame -->
-      <div class="lg:col-span-7 vignette card-surface overflow-hidden">
-        <div class="aspect-video bg-gradient-to-br from-surface-2 via-surface to-bg relative grain">
-          <!-- centre play -->
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div class="w-20 h-20 rounded-full border border-text/30 backdrop-blur-sm bg-bg/30 flex items-center justify-center">
-              <svg width="22" height="22" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" class="text-text" />
-              </svg>
-            </div>
-          </div>
-          <!-- corner timecode -->
-          <span class="absolute top-3 left-3 kbd-tag text-text/70">REEL · 01:24:08</span>
-          <span class="absolute top-3 right-3 kbd-tag text-accent">● REC</span>
-          <!-- bottom progress -->
-          <div class="absolute inset-x-3 bottom-3 flex items-center gap-3 z-10">
-            <span class="font-mono text-[0.65rem] text-text/70">00:23:14</span>
-            <div class="flex-1 h-px bg-text/20 relative">
-              <div class="absolute inset-y-0 left-0 w-1/3 bg-accent"></div>
-              <div class="absolute -top-[3px] left-1/3 w-[7px] h-[7px] rounded-full bg-accent"></div>
-            </div>
-            <span class="font-mono text-[0.65rem] text-text/70">01:48:00</span>
-          </div>
+      <div class="lg:col-span-7 vignette card-surface overflow-hidden rounded-[2rem]">
+        <div
+          class="aspect-video relative overflow-hidden bg-bg grain"
+        >
+          <img
+            src="/generated/hikari-vlc-handoff.png"
+            alt=""
+            class="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-bg/18"></div>
         </div>
         <!-- footer with VLC + copy buttons mock -->
         <div class="p-5 flex flex-wrap items-center gap-3 border-t border-border">
