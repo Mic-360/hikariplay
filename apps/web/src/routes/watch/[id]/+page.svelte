@@ -30,9 +30,22 @@
 
   let videoKey = $state(0);
   let playbackFailed = $state(false);
+  let playbackErrorKind = $state<'codec' | 'quota' | 'generic'>('generic');
 
   let currentTime = $state(0);
   let duration = $state(0);
+
+  // ─── Codec detection from filename ────────────────────────────
+  // HEVC/x265/H.265 are NOT natively supported by most browsers (only Safari
+  // on Apple hardware). Detect early so we can skip the <video> attempt and
+  // jump straight to VLC handoff with an informative message.
+  const HEVC_PATTERN = /\b(?:hevc|h\.?265|x\.?265)\b/i;
+  const isLikelyHEVC = $derived(HEVC_PATTERN.test(video.name));
+
+  // If HEVC is detected, we don't even bother with browser playback — go
+  // straight to the "use VLC" state.  The user can still click "Try anyway"
+  // to attempt native playback (some Safari+hardware combos handle it).
+  let forceVlcMode = $state(false);
 
   function buildSubtitle(): string {
     if (video.type === 'anime' && video.episode != null) {
@@ -104,14 +117,51 @@
 
   function handleVideoError() {
     playbackFailed = true;
+    // Classify the error for a more helpful UI
+    if (isLikelyHEVC) {
+      playbackErrorKind = 'codec';
+    } else if (videoEl?.error) {
+      const code = videoEl.error.code;
+      // MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED = 4
+      // MediaError.MEDIA_ERR_DECODE = 3
+      if (code === 4 || code === 3) {
+        playbackErrorKind = 'codec';
+      } else {
+        playbackErrorKind = 'generic';
+      }
+    }
   }
 
   function retryPlayback() {
     playbackFailed = false;
+    playbackErrorKind = 'generic';
+    forceVlcMode = false;
+    videoKey++;
+  }
+
+  function tryAnywayInBrowser() {
+    forceVlcMode = false;
     videoKey++;
   }
 
   const progressPct = $derived(duration > 0 ? Math.round((currentTime / duration) * 100) : 0);
+
+  // Computed error strings for different error kinds
+  const errorTitle = $derived(
+    playbackErrorKind === 'codec'
+      ? 'Unsupported codec'
+      : playbackErrorKind === 'quota'
+        ? 'Drive limit reached'
+        : 'Playback failed',
+  );
+
+  const errorMessage = $derived(
+    playbackErrorKind === 'codec'
+      ? 'This file uses HEVC/x265 which most browsers cannot decode. Use VLC or re-encode to H.264 for browser playback.'
+      : playbackErrorKind === 'quota'
+        ? 'Google Drive is rate-limiting this file. The stream will resume when the quota resets — or open in VLC now.'
+        : 'The browser refused this codec. Open it in VLC instead — the buttons below have you covered.',
+  );
 
   let gsapCleanup: (() => void) | null = null;
 
@@ -122,6 +172,11 @@
     getPosterClient(video).then((r) => {
       if (r.url) posterUrl = r.url;
     });
+
+    // Auto-enter VLC mode for HEVC files
+    if (isLikelyHEVC) {
+      forceVlcMode = true;
+    }
 
     // GSAP entrance animations
     const ctx = gsap.context(() => {
@@ -232,6 +287,16 @@
         {#if subtitle}
           <span class="kbd-tag text-text/70">{subtitle}</span>
         {/if}
+        {#if isLikelyHEVC}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[0.65rem] font-mono tracking-widest uppercase bg-amber-500/15 text-amber-400 border border-amber-500/25">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1L1 14h14L8 1z" stroke="currentColor" stroke-width="1.4" fill="none"/>
+              <path d="M8 6v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="8" cy="12" r="0.8" fill="currentColor"/>
+            </svg>
+            HEVC · VLC required
+          </span>
+        {/if}
       </div>
       <h1 class="apple-title font-sans text-4xl sm:text-5xl lg:text-7xl font-semibold max-w-5xl">
         {video.parsedTitle}
@@ -250,7 +315,38 @@
       <div aria-hidden="true" class="filmstrip h-3"></div>
 
       <div class="vignette relative bg-black border-x border-white/10 rounded-[1.75rem] overflow-hidden shadow-[0_40px_120px_-60px_rgba(0,0,0,0.95)]">
-        {#if !playbackFailed}
+        {#if forceVlcMode}
+          <!-- HEVC detected: skip browser playback entirely -->
+          <div class="aspect-video flex items-center justify-center p-6">
+            <div class="flex flex-col items-center justify-center px-8 py-16 gap-5 text-center max-w-lg mx-auto">
+              <span aria-hidden="true" class="font-serif italic text-7xl text-amber-400/80 leading-none" style="text-shadow: 0 0 28px rgba(245, 158, 11, 0.35);">
+                符
+              </span>
+
+              <div class="flex flex-col gap-2">
+                <p class="font-sans text-3xl font-semibold tracking-[-0.06em] text-text leading-tight">
+                  HEVC / x265 detected
+                </p>
+                <p class="text-sm text-muted leading-relaxed max-w-md">
+                  This file is encoded with <strong class="text-text/90">HEVC (H.265)</strong> which most browsers can't decode natively.
+                  Use VLC for instant playback, or re-encode to H.264 for browser support.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 mt-3">
+                <a href={vlcUrl} class="btn-accent" rel="noopener">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" />
+                  </svg>
+                  Open in VLC
+                </a>
+                <button onclick={tryAnywayInBrowser} type="button" class="btn-ghost">
+                  Try browser anyway
+                </button>
+              </div>
+            </div>
+          </div>
+        {:else if !playbackFailed}
           {#key videoKey}
             <!-- svelte-ignore a11y_media_has_caption -->
             <video
@@ -269,11 +365,28 @@
           {/key}
         {:else}
           <div class="aspect-video flex items-center justify-center p-6">
-            <ErrorState
-              title="Playback failed"
-              message="The browser refused this codec. Open it in VLC instead — the buttons below have you covered."
-              onRetry={retryPlayback}
-            />
+            <div class="flex flex-col items-center justify-center px-8 py-16 gap-5 text-center max-w-lg mx-auto">
+              <span aria-hidden="true" class="font-serif italic text-7xl leading-none {playbackErrorKind === 'codec' ? 'text-amber-400/70' : 'text-accent/70 glow-vermilion'}">
+                {playbackErrorKind === 'codec' ? '符' : playbackErrorKind === 'quota' ? '限' : '断'}
+              </span>
+
+              <div class="flex flex-col gap-2">
+                <p class="font-sans text-3xl font-semibold tracking-[-0.06em] text-text leading-tight">{errorTitle}</p>
+                <p class="text-sm text-muted leading-relaxed">{errorMessage}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 mt-2">
+                {#if playbackErrorKind === 'codec'}
+                  <a href={vlcUrl} class="btn-accent" rel="noopener">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M4 2.5L13 8L4 13.5V2.5Z" fill="currentColor" />
+                    </svg>
+                    Open in VLC
+                  </a>
+                {/if}
+                <button onclick={retryPlayback} class="btn-ghost">Try again</button>
+              </div>
+            </div>
           </div>
         {/if}
 
@@ -386,6 +499,12 @@
             <dt class="kbd-tag">Source</dt>
             <dd class="text-text/90 font-mono">Drive</dd>
           </div>
+          {#if isLikelyHEVC}
+            <div class="py-3 flex items-baseline justify-between gap-3">
+              <dt class="kbd-tag">Codec</dt>
+              <dd class="text-amber-400 font-mono text-xs">HEVC / x265</dd>
+            </div>
+          {/if}
           <div class="py-3">
             <dt class="kbd-tag mb-1">Path</dt>
             <dd class="text-text/80 font-mono text-[0.72rem] break-all leading-relaxed">{video.path || '/'}</dd>

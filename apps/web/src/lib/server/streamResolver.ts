@@ -1,11 +1,16 @@
 /**
  * Resolves a Google Drive file ID to a streamable download URL.
  *
- * Drive's /uc?export=download endpoint now always returns an HTML confirmation
- * page instead of file bytes. This resolver fetches that page, extracts the
- * short-lived uuid, and returns the drive.usercontent.google.com URL that
- * actually serves the file bytes (supports Range requests / 206 responses).
+ * Strategy 1 — Drive API with API key (`alt=media`). This bypasses the public
+ *   download quota since it authenticates via the project's API key.
+ *
+ * Strategy 2 (fallback) — Drive's /uc?export=download endpoint. Parses the
+ *   HTML confirmation page to extract the short-lived uuid/at tokens.
+ *
+ * The proxied response supports Range requests / 206 responses.
  */
+
+import { env } from '@hikariplay/env/server';
 
 export type ResolveOk = { ok: true; url: string };
 export type ResolveErr = { ok: false; status: number; message: string };
@@ -23,6 +28,31 @@ export async function resolveStreamUrl(
   fetcher: typeof fetch,
   userAgent: string,
 ): Promise<ResolveResult> {
+  // ─── Strategy 1: Drive API with API key ──────────────────────
+  // This uses the authenticated API endpoint which has a much higher quota
+  // and does not trigger the "too many users" public sharing limit.
+  const apiKey = env.DRIVE_API_KEY;
+  if (apiKey) {
+    const apiUrl =
+      `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}` +
+      `?alt=media&key=${encodeURIComponent(apiKey)}`;
+
+    // HEAD-check first so we don't consume bandwidth on a 404/403.
+    const probe = await fetcher(apiUrl, {
+      method: 'HEAD',
+      headers: { 'user-agent': userAgent },
+      redirect: 'follow',
+    });
+
+    if (probe.ok || probe.status === 206) {
+      return { ok: true, url: apiUrl };
+    }
+
+    // If 403/404 we'll fall through to the public method, which may
+    // give a more descriptive error (quota page, sharing error, etc.)
+  }
+
+  // ─── Strategy 2: Public /uc?export=download ──────────────────
   const initial = await fetcher(
     `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`,
     {

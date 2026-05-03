@@ -1,4 +1,5 @@
 import { resolveStreamUrl } from '$lib/server/streamResolver.js';
+import { env } from '@hikariplay/env/server';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
@@ -45,6 +46,9 @@ async function handle(
   const range = request.headers.get('range');
   if (range) upstreamHeaders['range'] = range;
 
+  // For Drive API URLs (alt=media), the API key is already in the URL.
+  // No additional auth headers needed.
+
   const upstream = await globalThis.fetch(result.url, {
     method,
     headers: upstreamHeaders,
@@ -52,7 +56,14 @@ async function handle(
   });
 
   if (upstream.status === 403 || upstream.status === 401) {
-    throw error(502, 'Drive rejected the resolved URL (uuid may have expired)');
+    // If the API key URL failed, it may be a permissions issue. Return a
+    // descriptive error instead of a generic 502.
+    const body = await upstream.text().catch(() => '');
+    const isQuota = /quota|rate|limit/i.test(body);
+    if (isQuota) {
+      throw error(503, 'Drive API quota exceeded. Try again later.');
+    }
+    throw error(502, 'Drive rejected the resolved URL (uuid/key may have expired)');
   }
 
   const responseHeaders = new Headers();
