@@ -1,31 +1,79 @@
-import type { RequestHandler } from './$types';
-import { error } from '@sveltejs/kit';
 import { resolveStreamUrl } from '$lib/server/streamResolver.js';
+import { error } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = async ({ params, request }) => {
-  const id = params.id;
+const DEFAULT_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
+// Headers to forward from the upstream Drive response to the client.
+const PASSTHROUGH_RESPONSE_HEADERS = [
+  'content-type',
+  'content-length',
+  'content-range',
+  'accept-ranges',
+  'last-modified',
+  'etag',
+];
+
+async function handle(
+  id: string | undefined,
+  request: Request,
+  method: 'GET' | 'HEAD',
+): Promise<Response> {
   if (!id || !/^[A-Za-z0-9_-]{10,}$/.test(id)) {
     throw error(400, 'Invalid id');
   }
 
-  const userAgent =
-    request.headers.get('user-agent') ??
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+  const userAgent = request.headers.get('user-agent') ?? DEFAULT_UA;
 
-  // Use globalThis.fetch (not event.fetch): event.fetch forwards headers from the
-  // original request (cookies, sec-*, accept-language) that cause Drive to 403.
+  // Resolve via globalThis.fetch (not event.fetch): event.fetch forwards
+  // headers from the original request (cookies, sec-*, accept-language) that
+  // cause Drive to 403.
   const result = await resolveStreamUrl(id, globalThis.fetch, userAgent);
 
   if (!result.ok) {
     throw error(result.status, result.message);
   }
 
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: result.url,
-      'cache-control': 'no-store',
-    },
+  // Proxy the bytes through our server. We cannot 302-redirect the browser:
+  // Drive's short-lived `uuid` is bound to the session/IP that fetched the
+  // confirmation HTML (our server). When the browser hits the resolved URL
+  // directly with its own cookies/session, Drive returns 403.
+  const upstreamHeaders: Record<string, string> = {
+    'user-agent': userAgent,
+  };
+  const range = request.headers.get('range');
+  if (range) upstreamHeaders['range'] = range;
+
+  const upstream = await globalThis.fetch(result.url, {
+    method,
+    headers: upstreamHeaders,
+    redirect: 'follow',
   });
-};
+
+  if (upstream.status === 403 || upstream.status === 401) {
+    throw error(502, 'Drive rejected the resolved URL (uuid may have expired)');
+  }
+
+  const responseHeaders = new Headers();
+  for (const name of PASSTHROUGH_RESPONSE_HEADERS) {
+    const value = upstream.headers.get(name);
+    if (value) responseHeaders.set(name, value);
+  }
+  if (!responseHeaders.has('accept-ranges')) {
+    responseHeaders.set('accept-ranges', 'bytes');
+  }
+  responseHeaders.set('cache-control', 'no-store');
+
+  // For HEAD requests, drop the body. For GET, pipe through.
+  const body = method === 'HEAD' ? null : upstream.body;
+
+  return new Response(body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: responseHeaders,
+  });
+}
+
+export const GET: RequestHandler = ({ params, request }) => handle(params.id, request, 'GET');
+export const HEAD: RequestHandler = ({ params, request }) => handle(params.id, request, 'HEAD');
