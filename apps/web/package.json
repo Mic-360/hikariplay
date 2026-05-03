@@ -16,6 +16,7 @@
   "dependencies": {
     "@hikariplay/env": "workspace:*",
     "fuse.js": "^7.1.0",
+    "gsap": "^3.15.0",
     "idb": "^8.0.2"
   },
   "devDependencies": {
