@@ -2,6 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { cwStore } from '$lib/continueWatchingStore.svelte.js';
   import { getEntry, isResumable } from '$lib/continueWatching.js';
+  import { getPosterClient } from '$lib/poster.js';
   import ErrorState from '$lib/components/ErrorState.svelte';
 
   let { data } = $props();
@@ -11,13 +12,17 @@
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | null = null;
 
-  // Build an absolute URL so VLC (and other external players) can resolve it
-  // against the correct origin when pasted outside the browser tab.
+  let posterUrl = $state<string | null>(null);
+
+  // Build absolute URL so VLC can resolve it from outside the browser tab.
   const absoluteUrl = $derived(
     typeof location !== 'undefined'
       ? new URL(video.streamUrl, location.href).href
       : video.streamUrl,
   );
+
+  // VLC mobile deep-link (iOS / Android both honor `vlc://`).
+  const vlcUrl = $derived(`vlc://${absoluteUrl}`);
 
   let videoEl = $state<HTMLVideoElement | null>(null);
   let lastSave = 0;
@@ -25,10 +30,13 @@
   let videoKey = $state(0);
   let playbackFailed = $state(false);
 
+  let currentTime = $state(0);
+  let duration = $state(0);
+
   function buildSubtitle(): string {
     if (video.type === 'anime' && video.episode != null) {
       const s = video.season ?? 1;
-      return `S${s.toString().padStart(2, '0')}E${video.episode.toString().padStart(2, '0')}`;
+      return `S${s.toString().padStart(2, '0')} · E${video.episode.toString().padStart(2, '0')}`;
     }
     if (video.type === 'movie' && video.year != null) {
       return String(video.year);
