@@ -59,14 +59,28 @@
   });
 </script>
 
+<svelte:head>
+  <title>HikariPlay — private anime cinema</title>
+  <meta
+    name="description"
+    content="A refined personal cinema for anime and film archives, streamed from Google Drive with local progress tracking." />
+</svelte:head>
+
 <!-- ─── HERO ─────────────────────────────────────────────────── -->
-<section class="relative overflow-hidden border-b border-border">
+<section class="relative overflow-hidden aurora-bg">
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-cover bg-center opacity-70 [mask-image:linear-gradient(90deg,black_0%,black_68%,transparent_100%)]"
+    style="background-image: url('/generated/hikari-hero-cinema.png');"
+  ></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-bg/88 via-bg/52 to-bg/35"></div>
+
   <!-- Background type that bleeds off the edge -->
   <div
     aria-hidden="true"
-    class="absolute -top-10 -right-12 sm:-right-24 select-none pointer-events-none font-serif italic text-[28vw] sm:text-[22vw] leading-none text-text/[0.04] whitespace-nowrap"
+    class="absolute -top-12 -right-12 sm:-right-24 select-none pointer-events-none font-serif italic text-[28vw] sm:text-[22vw] leading-none text-text/[0.035] whitespace-nowrap"
   >
-    Hikari
+    光
   </div>
 
   <!-- Vertical Japanese label, far left -->
@@ -79,55 +93,103 @@
     </span>
   </div>
 
-  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-16 sm:pt-24 pb-20 sm:pb-28 relative">
-    <!-- Catalog header -->
-    <div class="reveal flex items-center gap-4 mb-10" style="animation-delay: 60ms">
-      <span class="kbd-tag">Catalogue · Vol. I</span>
-      <span class="h-px w-16 bg-border"></span>
-      <span class="kbd-tag text-accent">Now Reeling</span>
-    </div>
+  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-14 sm:pt-20 pb-20 sm:pb-28 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-7">
+        <!-- Catalog header -->
+        <div class="reveal flex items-center gap-4 mb-9 [animation-delay:60ms]">
+          <span class="kbd-tag">Catalogue · Vol. I</span>
+          <span class="h-px w-16 anime-hairline"></span>
+          <span class="kbd-tag text-accent">Now reeling</span>
+        </div>
 
-    <!-- Headline -->
-    <h1 class="reveal font-serif text-5xl sm:text-7xl lg:text-[8rem] leading-[0.95] tracking-tight max-w-5xl" style="animation-delay: 140ms">
-      A private<br>
-      <span class="italic">cinema</span> for the
-      <span class="relative inline-block">
-        <span class="italic text-accent glow-vermilion">films</span>
-        <svg class="absolute -bottom-2 left-0 w-full" height="10" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M2 6 Q 50 1, 100 6 T 198 5" stroke="currentColor" stroke-width="1.5" fill="none" class="text-accent" />
-        </svg>
-      </span><br>
-      you actually own.
-    </h1>
+        <!-- Headline -->
+        <h1 class="reveal apple-title font-sans text-5xl sm:text-7xl lg:text-[7.5rem] font-semibold max-w-5xl [animation-delay:140ms]">
+          Your anime archive,<br>
+          lit like a
+          <span class="font-serif italic text-accent glow-vermilion tracking-normal">premiere</span>.
+        </h1>
 
-    <!-- Subhead -->
-    <div class="reveal mt-10 grid grid-cols-1 md:grid-cols-12 gap-6 max-w-5xl" style="animation-delay: 240ms">
-      <p class="md:col-span-7 text-lg sm:text-xl leading-relaxed text-text/85 font-sans font-light">
-        <span class="font-serif italic text-2xl text-accent-2">HikariPlay</span>
-        turns a single Google Drive folder into a Netflix-shaped salon for one to four people.
-        Index your rips, let posters rain in, hit play in the browser — or copy the stream
-        straight into VLC when you mean business.
-      </p>
-      <div class="md:col-span-5 flex flex-col gap-3 md:items-end md:justify-end">
-        <p class="kbd-tag text-right">No accounts. No tracking. No buffering excuses.</p>
+        <!-- Subhead -->
+        <div class="reveal mt-9 grid grid-cols-1 md:grid-cols-12 gap-6 max-w-5xl [animation-delay:240ms]">
+          <p class="md:col-span-8 body-copy text-lg sm:text-xl text-text/82 font-sans font-light">
+            <span class="font-medium text-text">HikariPlay</span> turns one Google Drive folder into a calm,
+            poster-rich screening room for anime nights, film rips, and the rare file your browser politely refuses.
+          </p>
+          <div class="md:col-span-4 flex flex-col gap-3 md:items-end md:justify-end">
+            <p class="kbd-tag md:text-right">No accounts · no tracking · local progress</p>
+          </div>
+        </div>
+
+        <!-- CTAs -->
+        <div class="reveal mt-11 flex flex-wrap items-center gap-4 [animation-delay:360ms]">
+          <a href="/gallery" class="btn-accent">
+            {hasResume ? 'Resume watching' : 'Open library'}
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="#how" class="btn-ghost">See how it works</a>
+        </div>
       </div>
-    </div>
 
-    <!-- CTAs -->
-    <div class="reveal mt-12 flex flex-wrap items-center gap-4" style="animation-delay: 360ms">
-      <a href="/gallery" class="btn-accent">
-        {hasResume ? 'Resume watching' : 'Open the gallery'}
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-          <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-      <a href="#how" class="btn-ghost">How it works</a>
-      <span class="kbd-tag ml-2 hidden sm:inline">↳ scroll the catalogue</span>
+      <!-- Apple-like hero device -->
+      <div class="reveal lg:col-span-5 relative [animation-delay:260ms]">
+        <div class="absolute -inset-8 rounded-[3rem] bg-accent/15 blur-3xl"></div>
+        <div class="card-surface relative overflow-hidden rounded-[2.4rem] p-3">
+          <div class="aspect-[4/5] rounded-[1.75rem] bg-gradient-to-br from-white/[0.12] via-surface to-bg overflow-hidden relative">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_64%_24%,rgba(243,95,85,0.22),transparent_34%),linear-gradient(135deg,rgba(255,255,255,0.09),rgba(17,21,28,0.92)_44%,rgba(7,9,13,1))]"></div>
+            <div class="absolute -left-16 top-28 h-28 w-[125%] rotate-[-11deg] bg-gradient-to-r from-white/30 via-white/8 to-transparent blur-sm"></div>
+            <div class="absolute inset-x-8 bottom-24 h-px bg-accent/65 shadow-[0_0_26px_rgba(243,95,85,0.9)]"></div>
+            <div class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/14 to-transparent"></div>
+            <div class="absolute left-5 right-5 top-5 flex items-center justify-between">
+              <span class="kbd-tag text-text/70">光 SCREEN 01</span>
+              <span class="size-2 rounded-full bg-accent shadow-[0_0_20px_var(--color-accent)]"></span>
+            </div>
+            <div class="absolute inset-x-5 top-20 grid grid-cols-3 gap-3">
+              <div class="group h-48 rounded-3xl border border-white/15 bg-white/[0.04] p-1 shadow-2xl rotate-[-5deg] overflow-hidden backdrop-blur-sm">
+                <img
+                  src="/generated/hikari-card-crimson.svg"
+                  alt=""
+                  class="h-full w-full rounded-[1.25rem] object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="group h-56 rounded-3xl border border-white/15 bg-white/[0.04] p-1 shadow-2xl translate-y-6 overflow-hidden backdrop-blur-sm">
+                <img
+                  src="/generated/hikari-card-moon.svg"
+                  alt=""
+                  class="h-full w-full rounded-[1.25rem] object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div class="group h-48 rounded-3xl border border-white/15 bg-white/[0.04] p-1 shadow-2xl rotate-[5deg] overflow-hidden backdrop-blur-sm">
+                <img
+                  src="/generated/hikari-card-gold.svg"
+                  alt=""
+                  class="h-full w-full rounded-[1.25rem] object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div class="absolute inset-x-5 bottom-5 rounded-[1.5rem] bg-bg/65 p-4 backdrop-blur-xl border border-white/10">
+              <p class="kbd-tag text-accent mb-2">Now playing</p>
+              <p class="font-sans text-2xl font-semibold tracking-[-0.06em]">Midnight cel theatre</p>
+              <div class="mt-4 h-1 rounded-full bg-white/15 overflow-hidden">
+                <div class="h-full w-[42%] rounded-full bg-accent"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Marquee strip — perforated filmstrip feel -->
-  <div class="border-y border-border bg-text text-bg overflow-hidden">
+  <div class="border-y border-white/10 bg-text text-bg overflow-hidden">
     <div class="marquee py-3">
       {#each marquee as item, i (i)}
         <div class="flex items-center gap-6 px-6 font-mono text-xs tracking-[0.25em] uppercase shrink-0">
