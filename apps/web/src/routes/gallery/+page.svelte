@@ -81,31 +81,45 @@
   ];
 </script>
 
+<svelte:head>
+  <title>Library — HikariPlay</title>
+  <meta
+    name="description"
+    content="Browse, search, filter, and resume your private anime and film library." />
+</svelte:head>
+
 <!-- ─── EDITORIAL HEADER ─────────────────────────────────────── -->
-<section class="relative border-b border-border overflow-hidden">
+<section class="relative overflow-hidden aurora-bg">
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-cover bg-center opacity-34 mix-blend-screen [mask-image:linear-gradient(180deg,black,transparent_85%)]"
+    style="background-image: url('/generated/hikari-gallery-shelf.jpg');"
+  ></div>
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-bg via-bg/84 to-bg/40"></div>
+
   <!-- Background giant type -->
   <div
     aria-hidden="true"
-    class="absolute -bottom-10 -left-6 select-none pointer-events-none font-serif italic text-[22vw] sm:text-[16vw] leading-none text-text/[0.04] whitespace-nowrap"
+    class="absolute -bottom-10 -left-6 select-none pointer-events-none font-serif italic text-[22vw] sm:text-[16vw] leading-none text-text/[0.035] whitespace-nowrap"
   >
     Gallery
   </div>
 
-  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-14 pb-10 relative">
+  <div class="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-14 pb-12 relative">
     <div class="flex items-center gap-4 mb-6">
       <span class="kbd-tag">§ ii — The Catalogue</span>
-      <span class="h-px flex-1 bg-border max-w-[120px]"></span>
+      <span class="h-px flex-1 anime-hairline max-w-[120px]"></span>
       <span class="kbd-tag text-accent">{counts.all} title{counts.all === 1 ? '' : 's'}</span>
     </div>
 
     <div class="flex items-end justify-between flex-wrap gap-6">
-      <h1 class="font-serif text-5xl sm:text-7xl leading-none tracking-tight">
-        The <span class="italic text-accent">Gallery</span>
-        <span class="font-mono text-base text-muted ml-3 align-middle">／ 展示室</span>
+      <h1 class="apple-title font-sans text-5xl sm:text-7xl font-semibold">
+        Your private <span class="font-serif italic text-accent tracking-normal">shelf</span>
+        <span class="font-mono text-base text-muted ml-3 align-middle tracking-normal">／ 展示室</span>
       </h1>
-      <p class="text-muted max-w-md text-sm leading-relaxed">
-        Every reel, parsed and posed. Hover for the play hint, click to enter
-        the projection room.
+      <p class="text-muted max-w-md text-sm leading-relaxed text-wrap:pretty">
+        Every reel, parsed and posed with quiet glass, fast search, and a direct path
+        back to the projection room.
       </p>
     </div>
   </div>
