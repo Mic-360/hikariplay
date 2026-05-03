@@ -2,6 +2,7 @@
   import { onMount, onDestroy } from 'svelte';
   import { cwStore } from '$lib/continueWatchingStore.svelte.js';
   import { getEntry, isResumable } from '$lib/continueWatching.js';
+  import ErrorState from '$lib/components/ErrorState.svelte';
 
   let { data } = $props();
 
@@ -10,8 +11,11 @@
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | null = null;
 
-  let videoEl: HTMLVideoElement | null = null;
+  let videoEl = $state<HTMLVideoElement | null>(null);
   let lastSave = 0;
+
+  let videoKey = $state(0);
+  let playbackFailed = $state(false);
 
   function buildSubtitle(): string {
     if (video.type === 'anime' && video.episode != null) {
@@ -70,6 +74,15 @@
     cwStore.set(video.id, videoEl.currentTime, videoEl.duration);
   }
 
+  function handleVideoError() {
+    playbackFailed = true;
+  }
+
+  function retryPlayback() {
+    playbackFailed = false;
+    videoKey++;
+  }
+
   onMount(() => {
     cwStore.load();
     window.addEventListener('beforeunload', handleBeforeUnload);
@@ -105,23 +118,34 @@
     {/if}
   </div>
 
-  <!-- Video player -->
-  <div class="rounded-xl overflow-hidden border border-border bg-black">
-    <!-- svelte-ignore a11y_media_has_caption -->
-    <video
-      bind:this={videoEl}
-      controls
-      preload="none"
-      src={video.streamUrl}
-      class="w-full aspect-video bg-black"
-      onloadedmetadata={handleLoadedMetadata}
-      ontimeupdate={handleTimeUpdate}
-      onended={handleEnded}
-      onpause={handlePause}
-    ></video>
-  </div>
+  <!-- Video player or error -->
+  {#if !playbackFailed}
+    <div class="rounded-xl overflow-hidden border border-border bg-black">
+      {#key videoKey}
+        <!-- svelte-ignore a11y_media_has_caption -->
+        <video
+          bind:this={videoEl}
+          controls
+          preload="none"
+          src={video.streamUrl}
+          class="w-full aspect-video bg-black"
+          onloadedmetadata={handleLoadedMetadata}
+          ontimeupdate={handleTimeUpdate}
+          onended={handleEnded}
+          onpause={handlePause}
+          onerror={handleVideoError}
+        ></video>
+      {/key}
+    </div>
+  {:else}
+    <ErrorState
+      title="Playback failed"
+      message="The video couldn't play in this browser. Try VLC."
+      onRetry={retryPlayback}
+    />
+  {/if}
 
-  <!-- Footer actions -->
+  <!-- Footer actions — always visible -->
   <div class="mt-5 flex flex-col gap-3">
     <div class="flex items-center gap-3">
       <button

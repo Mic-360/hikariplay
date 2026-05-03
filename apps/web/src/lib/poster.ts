@@ -1,42 +1,15 @@
 // BROWSER MODULE — do NOT import anything from $lib/server/*
-import { openDB, type IDBPDatabase } from 'idb';
 import type { Video } from '$lib/types.js';
 import type { PosterResult, PosterSource } from '$lib/posterTypes.js';
+import { readPoster, writePoster } from '$lib/idb.js';
 
 export type { PosterSource, PosterResult };
 
 // ---------------------------------------------------------------------------
-// IndexedDB setup
+// Cache TTL
 // ---------------------------------------------------------------------------
 
-const DB_NAME = 'hikariplay';
-const STORE_NAME = 'posters';
-const DB_VERSION = 1;
-
-interface CachedPoster {
-  url: string | null;
-  source: PosterSource;
-  cachedAt: number;
-}
-
 const IDB_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
-
-// Lazily opened DB — memoized so upgrade only runs once.
-let dbPromise: Promise<IDBPDatabase> | null = null;
-
-function getDb(): Promise<IDBPDatabase> {
-  if (!dbPromise) {
-    dbPromise = openDB(DB_NAME, DB_VERSION, {
-      upgrade(db) {
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          // No keyPath — we supply the key explicitly in put/get calls.
-          db.createObjectStore(STORE_NAME);
-        }
-      },
-    });
-  }
-  return dbPromise;
-}
 
 // ---------------------------------------------------------------------------
 // Cache key — mirrors the server's buildCacheKey() in posterCache.ts
@@ -49,20 +22,6 @@ function buildClientCacheKey(
 ): string {
   const normalized = title.toLowerCase().replace(/\s+/g, ' ').trim();
   return `${type}:${normalized}:${year ?? ''}`;
-}
-
-// ---------------------------------------------------------------------------
-// IDB helpers
-// ---------------------------------------------------------------------------
-
-async function idbGet(key: string): Promise<CachedPoster | undefined> {
-  const db = await getDb();
-  return db.get(STORE_NAME, key) as Promise<CachedPoster | undefined>;
-}
-
-async function idbPut(key: string, value: CachedPoster): Promise<void> {
-  const db = await getDb();
-  await db.put(STORE_NAME, value, key);
 }
 
 // ---------------------------------------------------------------------------
@@ -81,17 +40,15 @@ export async function getPosterClient(video: Video): Promise<PosterResult> {
   const key = buildClientCacheKey(video.type, video.parsedTitle, video.year);
   const isSSR = typeof indexedDB === 'undefined';
 
-  let stale: CachedPoster | undefined;
+  let stale: { url: string | null; source: PosterSource } | undefined;
 
   if (!isSSR) {
-    try {
-      const cached = await idbGet(key);
-      if (cached && Date.now() - cached.cachedAt < IDB_TTL_MS) {
-        return { url: cached.url, source: cached.source };
-      }
-      stale = cached; // keep for error fallback
-    } catch {
-      // IDB failure is non-fatal — continue to network
+    const cached = await readPoster(key);
+    if (cached && Date.now() - cached.cachedAt < IDB_TTL_MS) {
+      return { url: cached.url, source: cached.source };
+    }
+    if (cached) {
+      stale = { url: cached.url, source: cached.source };
     }
   }
 
@@ -110,11 +67,7 @@ export async function getPosterClient(video: Video): Promise<PosterResult> {
     const data = (await res.json()) as PosterResult;
 
     if (!isSSR) {
-      try {
-        await idbPut(key, { url: data.url, source: data.source, cachedAt: Date.now() });
-      } catch {
-        // IDB write failure is non-fatal
-      }
+      await writePoster(key, { url: data.url, source: data.source, cachedAt: Date.now() });
     }
 
     return data;

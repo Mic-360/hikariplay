@@ -3,12 +3,30 @@
   import LibraryGrid from '$lib/components/LibraryGrid.svelte';
   import SearchBar from '$lib/components/SearchBar.svelte';
   import ContinueWatchingRow from '$lib/components/ContinueWatchingRow.svelte';
+  import ErrorState from '$lib/components/ErrorState.svelte';
+  import StaleBanner from '$lib/components/StaleBanner.svelte';
   import { cwStore } from '$lib/continueWatchingStore.svelte.js';
+  import { readVideoList, writeVideoList } from '$lib/idb.js';
+  import { invalidateAll } from '$app/navigation';
   import { onMount } from 'svelte';
+  import type { Video } from '$lib/types.js';
 
   const { data } = $props();
 
-  const videos = $derived(data.videos ?? []);
+  let videos = $state<Video[]>([]);
+  let stale = $state(false);
+  let staleAt = $state<number | undefined>();
+  let fatalError = $state(false);
+
+  // Mirror data.videos into reactive videos when a successful retry updates data.
+  $effect(() => {
+    if (!data.error) {
+      videos = data.videos ?? [];
+      stale = false;
+      staleAt = undefined;
+      fatalError = false;
+    }
+  });
 
   let query = $state('');
 
@@ -24,23 +42,36 @@
     query.trim() ? fuse.search(query).map((r) => r.item) : videos
   );
 
-  onMount(() => {
+  async function retry() {
+    await invalidateAll();
+  }
+
+  onMount(async () => {
     cwStore.load();
+
+    if (data.error) {
+      const cached = await readVideoList();
+      if (cached) {
+        videos = cached.videos;
+        stale = true;
+        staleAt = cached.fetchedAt;
+      } else {
+        fatalError = true;
+      }
+    } else {
+      await writeVideoList({ videos: data.videos ?? [], fetchedAt: Date.now() });
+    }
   });
 </script>
 
 <div class="px-4 sm:px-6 py-8 max-w-screen-2xl mx-auto">
-  {#if data.error}
-    <div class="flex flex-col items-center justify-center py-24 gap-4">
-      <p class="text-muted text-sm">{data.error}</p>
-      <button
-        onclick={() => location.reload()}
-        class="text-sm text-accent hover:text-text transition-colors underline underline-offset-2"
-      >
-        Try again
-      </button>
-    </div>
+  {#if fatalError}
+    <ErrorState onRetry={retry} />
   {:else}
+    {#if stale}
+      <StaleBanner fetchedAt={staleAt} onRetry={retry} />
+    {/if}
+
     <!-- Page heading row -->
     <div class="mb-4 flex items-baseline gap-3">
       <h1 class="text-xl font-semibold tracking-tight text-text">Library</h1>
