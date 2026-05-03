@@ -165,14 +165,15 @@
     <!-- Section divider -->
     <div class="flex items-center gap-4 mb-6 mt-2">
       <span class="kbd-tag">All titles</span>
-      <span class="h-px flex-1 bg-border"></span>
+      <span class="h-px flex-1 anime-hairline"></span>
       <span class="kbd-tag">{filtered.length} showing</span>
     </div>
 
     {#if filtered.length === 0 && videos.length > 0}
-      <div class="py-24 text-center">
-        <p class="font-serif italic text-3xl text-muted">No matches in the archive.</p>
-        <p class="kbd-tag mt-3">Try a different word, or clear the filter.</p>
+      <div class="card-surface py-24 px-6 text-center rounded-[2rem]">
+        <p class="font-serif italic text-5xl text-accent/80">該当なし</p>
+        <p class="mt-4 font-sans text-2xl font-semibold tracking-[-0.05em]">No matches in the archive</p>
+        <p class="kbd-tag mt-3">Try another title, or clear the filter.</p>
       </div>
     {:else}
       <LibraryGrid videos={filtered} />
