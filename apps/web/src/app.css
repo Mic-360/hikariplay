@@ -1,35 +1,190 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────
+   HikariPlay — Midnight Cinema × Tokyo Print
+   ───────────────────────────────────────────── */
+
 @theme {
-  --color-bg: #07080d;
-  --color-surface: #0e1118;
-  --color-surface-2: #161a24;
-  --color-border: #1f2433;
-  --color-text: #e6e8ef;
-  --color-muted: #8a92a6;
-  --color-accent: #7cf9ff;
-  --color-accent-2: #ff5cf3;
+  /* Palette — warm theater darkness, bone paper, vermilion signature */
+  --color-bg: #0a0908;
+  --color-surface: #13110f;
+  --color-surface-2: #1c1916;
+  --color-border: #2a2622;
+  --color-text: #f3ecdf;
+  --color-muted: #8a8278;
+  --color-accent: #ff3b2f;
+  /* vermilion */
+  --color-accent-2: #7cf9ff;
+  /* jade glow */
+  --color-gold: #c9a55c;
   --color-glow: oklch(0.85 0.18 200);
 
-  --font-family-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Zen Kaku Gothic Antique", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+html,
+body {
+  font-feature-settings: "ss01", "calt";
+  letter-spacing: 0.005em;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+html {
+  scrollbar-color: #2a2622 transparent;
+}
+
+/* ── Utilities ────────────────────────────── */
+
 @utility glow {
-  text-shadow: 0 0 12px var(--color-glow);
+  text-shadow: 0 0 18px color-mix(in oklch, var(--color-accent-2) 65%, transparent);
+}
+
+@utility glow-vermilion {
+  text-shadow: 0 0 22px color-mix(in oklch, var(--color-accent) 55%, transparent);
 }
 
 @utility card-surface {
   background-color: var(--color-surface-2);
   border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
+  border-radius: 0.125rem;
 }
 
 @utility btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   background-color: var(--color-accent);
   color: var(--color-bg);
+  font-weight: 600;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.125rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+@utility btn-accent {
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 28px -10px color-mix(in oklch, var(--color-accent) 80%, transparent);
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text);
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 0.375rem;
-  font-size: 0.875rem;
-  transition: box-shadow 200ms ease;
+  padding: 0.7rem 1.2rem;
+  border-radius: 0.125rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+@utility btn-ghost {
+  &:hover {
+    border-color: var(--color-text);
+    background-color: color-mix(in oklch, var(--color-text) 6%, transparent);
+  }
+}
+
+@utility kbd-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@utility tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.4em;
+}
+
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@utility marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+@utility vignette {
+  position: relative;
+}
+
+@utility vignette {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    z-index: 1;
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: reveal-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes reveal-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
 }
