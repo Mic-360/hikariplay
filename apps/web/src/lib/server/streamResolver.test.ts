@@ -121,6 +121,43 @@ describe('resolveStreamUrl', () => {
     expect(result.url).toBe(directUrl);
   });
 
+  it("includes the 'at' token from the confirmation form (Drive 403s without it)", async () => {
+    const html = `
+      <form action="https://drive.usercontent.google.com/download" method="get">
+        <input type="hidden" name="id" value="FILE_ID">
+        <input type="hidden" name="export" value="download">
+        <input type="hidden" name="authuser" value="0">
+        <input type="hidden" name="confirm" value="t">
+        <input type="hidden" name="uuid" value="cbc4ece0-8757-4cd6-a4e7-5d0712b3a523">
+        <input type="hidden" name="at" value="APcXIO3ylqPo_WTaiYEMmU5LFBUk:1771859433323">
+      </form>
+    `;
+    const fetcher = makeFetcher(htmlResponse(html));
+
+    const result = await resolveStreamUrl('FILE_ID', fetcher as unknown as typeof fetch, UA);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected ok');
+    expect(result.url).toContain('at=APcXIO3ylqPo_WTaiYEMmU5LFBUk%3A1771859433323');
+    expect(result.url).toContain('authuser=0');
+    expect(result.url).toContain('uuid=cbc4ece0-8757-4cd6-a4e7-5d0712b3a523');
+    expect(result.url).toContain('confirm=t');
+    expect(result.url).toContain('id=FILE_ID');
+    expect(result.url).toContain('export=download');
+  });
+
+  it("omits 'at' and 'authuser' params when not present in the form (back-compat)", async () => {
+    const html = `<input type="hidden" name="uuid" value="u1">`;
+    const fetcher = makeFetcher(htmlResponse(html));
+
+    const result = await resolveStreamUrl('FILE_ID', fetcher as unknown as typeof fetch, UA);
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) throw new Error('Expected ok');
+    expect(result.url).not.toContain('at=');
+    expect(result.url).not.toContain('authuser=');
+  });
+
   it('URL-encodes special characters in id and uuid', async () => {
     const html = `<input name="uuid" value="uuid+has/special=chars">`;
     const fetcher = makeFetcher(htmlResponse(html));

@@ -48,19 +48,45 @@ export async function resolveStreamUrl(
     };
   }
 
-  // Extract the short-lived uuid from the confirmation form.
-  const match = html.match(/name="uuid"\s+value="([^"]+)"/i);
-  if (!match) {
+  // Extract every hidden input from the confirmation form. Drive requires not
+  // just `uuid` but also a short-lived `at` CSRF token (and optionally
+  // `authuser`); building the URL by hand and dropping `at` causes Drive to
+  // 403 the redirected request.
+  const inputs = parseHiddenInputs(html);
+
+  if (!inputs.uuid) {
     return { ok: false, status: 502, message: 'Could not resolve Drive download URL' };
   }
 
-  const uuid = match[1];
-  const url =
-    `https://drive.usercontent.google.com/download` +
-    `?id=${encodeURIComponent(id)}` +
-    `&export=download` +
-    `&confirm=t` +
-    `&uuid=${encodeURIComponent(uuid)}`;
+  // Canonical param order matches what Drive's own form submission produces,
+  // which keeps URLs comparable across requests for debugging.
+  const order = ['id', 'export', 'authuser', 'confirm', 'uuid', 'at'] as const;
+  const params: Record<string, string> = {
+    id,
+    export: 'download',
+    confirm: 't',
+    ...inputs,
+  };
 
-  return { ok: true, url };
+  const query = order
+    .filter((k) => params[k] !== undefined && params[k] !== '')
+    .map((k) => `${k}=${encodeURIComponent(params[k]!)}`)
+    .join('&');
+
+  return {
+    ok: true,
+    url: `https://drive.usercontent.google.com/download?${query}`,
+  };
+}
+
+function parseHiddenInputs(html: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const tag of html.matchAll(/<input\b[^>]*>/gi)) {
+    const nameMatch = tag[0].match(/\bname="([^"]+)"/i);
+    const valueMatch = tag[0].match(/\bvalue="([^"]*)"/i);
+    if (nameMatch && valueMatch) {
+      out[nameMatch[1]] = valueMatch[1];
+    }
+  }
+  return out;
 }
