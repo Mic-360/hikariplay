@@ -291,3 +291,19 @@ body {
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.28);
 }
+
+/* Scrub-reveal word transition */
+.scrub-word {
+  transition: opacity 0.15s ease-out;
+}
+
+/* Smooth link underline hover for nav */
+a[aria-current="page"]::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0.5;
+  border-radius: 999px;
+}
