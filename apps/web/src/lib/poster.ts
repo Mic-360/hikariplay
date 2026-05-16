@@ -44,11 +44,16 @@ export async function getPosterClient(video: Video): Promise<PosterResult> {
 
   if (!isSSR) {
     const cached = await readPoster(key);
-    if (cached && Date.now() - cached.cachedAt < IDB_TTL_MS) {
-      return { url: cached.url, source: cached.source };
-    }
     if (cached) {
-      stale = { url: cached.url, source: cached.source };
+      // Invalidate ephemeral Google Drive URLs (they expire and cause 403s)
+      const isEphemeral = cached.url?.includes('lh3.googleusercontent.com/drive-storage');
+      
+      if (!isEphemeral) {
+        if (Date.now() - cached.cachedAt < IDB_TTL_MS) {
+          return { url: cached.url, source: cached.source };
+        }
+        stale = { url: cached.url, source: cached.source };
+      }
     }
   }
 

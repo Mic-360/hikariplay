@@ -42,6 +42,7 @@ async function handle(
   // directly with its own cookies/session, Drive returns 403.
   const upstreamHeaders: Record<string, string> = {
     'user-agent': userAgent,
+    'accept-encoding': 'identity',
   };
   const range = request.headers.get('range');
   if (range) upstreamHeaders['range'] = range;
@@ -49,11 +50,16 @@ async function handle(
   // For Drive API URLs (alt=media), the API key is already in the URL.
   // No additional auth headers needed.
 
-  const upstream = await globalThis.fetch(result.url, {
-    method,
-    headers: upstreamHeaders,
-    redirect: 'follow',
-  });
+  let upstream: Response;
+  try {
+    upstream = await globalThis.fetch(result.url, {
+      method,
+      headers: upstreamHeaders,
+      redirect: 'follow',
+    });
+  } catch (err: any) {
+    throw error(502, `Upstream fetch failed: ${err.message}`);
+  }
 
   if (upstream.status === 403 || upstream.status === 401) {
     // If the API key URL failed, it may be a permissions issue. Return a
@@ -81,7 +87,6 @@ async function handle(
 
   return new Response(body, {
     status: upstream.status,
-    statusText: upstream.statusText,
     headers: responseHeaders,
   });
 }

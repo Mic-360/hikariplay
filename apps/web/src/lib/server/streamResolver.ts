@@ -38,14 +38,19 @@ export async function resolveStreamUrl(
       `?alt=media&key=${encodeURIComponent(apiKey)}`;
 
     // HEAD-check first so we don't consume bandwidth on a 404/403.
-    const probe = await fetcher(apiUrl, {
-      method: 'HEAD',
-      headers: { 'user-agent': userAgent },
-      redirect: 'follow',
-    });
+    try {
+      const probe = await fetcher(apiUrl, {
+        method: 'HEAD',
+        headers: { 'user-agent': userAgent },
+        redirect: 'follow',
+      });
 
-    if (probe.ok || probe.status === 206) {
-      return { ok: true, url: apiUrl };
+      if (probe.ok || probe.status === 206) {
+        return { ok: true, url: apiUrl };
+      }
+    } catch (err: any) {
+      // If the API key method throws (e.g. network error), fall through to public method.
+      console.error('Strategy 1 failed:', err);
     }
 
     // If 403/404 we'll fall through to the public method, which may
@@ -53,12 +58,17 @@ export async function resolveStreamUrl(
   }
 
   // ─── Strategy 2: Public /uc?export=download ──────────────────
-  const initial = await fetcher(
-    `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`,
-    {
-      headers: { 'user-agent': userAgent },
-    },
-  );
+  let initial: Response;
+  try {
+    initial = await fetcher(
+      `https://drive.google.com/uc?export=download&id=${encodeURIComponent(id)}`,
+      {
+        headers: { 'user-agent': userAgent },
+      },
+    );
+  } catch (err: any) {
+    return { ok: false, status: 502, message: `Could not reach Drive: ${err.message}` };
+  }
 
   // If Drive served the file directly (non-HTML response), redirect straight to
   // the resolved URL (initial.url reflects the final URL after any redirect chain).

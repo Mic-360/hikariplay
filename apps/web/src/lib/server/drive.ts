@@ -120,9 +120,7 @@ export async function listVideosRecursive(folderId: string): Promise<Video[]> {
           type,
           path: pathPrefix,
           streamUrl: `/api/stream/${file.id}`,
-          thumbnailUrl: file.thumbnailLink
-            ? file.thumbnailLink
-            : `https://drive.google.com/thumbnail?id=${file.id}&sz=w480`,
+          thumbnailUrl: `https://drive.google.com/thumbnail?id=${file.id}&sz=w480`,
         };
         if (parsed.season != null) video.season = parsed.season;
         if (parsed.episode != null) video.episode = parsed.episode;

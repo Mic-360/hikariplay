@@ -103,7 +103,9 @@ export async function getPoster(args: {
 
   const key = buildCacheKey(type, title, year);
   const cached = readCache(key);
-  if (cached) return cached;
+  if (cached && !cached.url?.includes('lh3.googleusercontent.com/drive-storage')) {
+    return cached;
+  }
 
   let result: PosterResult;
 

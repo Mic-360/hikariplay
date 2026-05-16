@@ -115,12 +115,33 @@
     cwStore.set(video.id, videoEl.currentTime, videoEl.duration);
   }
 
-  function handleVideoError() {
+  async function handleVideoError() {
     playbackFailed = true;
-    // Classify the error for a more helpful UI
+    // Fast path: if the filename explicitly marks it as HEVC, assume codec issue.
     if (isLikelyHEVC) {
       playbackErrorKind = 'codec';
-    } else if (videoEl?.error) {
+      return;
+    }
+
+    // Otherwise, we need to distinguish between a real codec issue (server returned 200/206 but browser can't play it)
+    // and a server/network issue (Google Drive blocked the request, 500 error, 503 quota, etc).
+    try {
+      const res = await fetch(video.streamUrl, { method: 'HEAD' });
+      if (!res.ok) {
+        if (res.status === 503) {
+          playbackErrorKind = 'quota';
+        } else {
+          playbackErrorKind = 'generic'; // Could be 500, 502, 404, etc.
+        }
+        return;
+      }
+    } catch (e) {
+      // Network failed entirely
+      playbackErrorKind = 'generic';
+      return;
+    }
+
+    if (videoEl?.error) {
       const code = videoEl.error.code;
       // MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED = 4
       // MediaError.MEDIA_ERR_DECODE = 3
