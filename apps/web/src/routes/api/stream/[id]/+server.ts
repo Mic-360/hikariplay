@@ -44,8 +44,28 @@ async function handle(
     'user-agent': userAgent,
     'accept-encoding': 'identity',
   };
-  const range = request.headers.get('range');
-  if (range) upstreamHeaders['range'] = range;
+  
+  let range = request.headers.get('range');
+  if (!range) {
+    // If no range is provided, force a chunk to prevent buffering the whole file
+    range = 'bytes=0-';
+  }
+
+  // Cloud Run buffers non-chunked responses and fails at 32MB.
+  // We clamp the requested range to 15MB chunks so the proxy never hits the limit.
+  const CHUNK_SIZE = 15 * 1024 * 1024; // 15MB
+  const match = range.match(/bytes=(\d+)-(\d*)/);
+  if (match) {
+    const start = parseInt(match[1], 10);
+    let end = start + CHUNK_SIZE - 1;
+    if (match[2]) {
+      const reqEnd = parseInt(match[2], 10);
+      if (reqEnd < end) end = reqEnd;
+    }
+    range = `bytes=${start}-${end}`;
+  }
+  
+  upstreamHeaders['range'] = range;
 
   // For Drive API URLs (alt=media), the API key is already in the URL.
   // No additional auth headers needed.
